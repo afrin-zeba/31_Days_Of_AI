@@ -23,7 +23,14 @@ for (const [index, row] of rows.entries()) {
   assert.ok(entry.resources.every(resource => resource.focus?.trim()));
   assert.deepEqual(entry.resources.map(resource => resource.format).sort(), ['Article', 'Video']);
   assert.ok(entry.resources.every(resource => !/arxiv\.org|\.pdf(?:[?#]|$)/i.test(resource.url)));
+  assert.ok(Array.isArray(entry.prerequisites));
+  const videoId = url => { const parsed = new URL(url); return parsed.hostname === 'youtu.be' ? parsed.pathname.slice(1) : parsed.searchParams.get('v'); };
+  const mainVideo = videoId(entry.resources.find(resource => resource.format === 'Video').url);
+  assert.ok(entry.prerequisites.every(prerequisite => videoId(prerequisite.url) !== mainVideo));
 }
+assert.ok(days[0].prerequisites.length > 0, 'Day 1 needs beginner background.');
+const noPrerequisites = structuredClone(days); noPrerequisites[0].prerequisites = [];
+assert.equal(validateDays(noPrerequisites)[0].prerequisites.length, 0);
 assert.equal(new Set(Array.from({ length: 7 }, (_, index) => dayCaption(index + 1))).size, 7);
 for (let day = 1; day <= 24; day++) assert.equal(dayCaption(day), dayCaption(day + 7));
 assert.equal(dayCaption(7), 'Unwrap a new idea'); // December 7, 2026 is Monday.
@@ -67,6 +74,14 @@ const duplicateFormat = structuredClone(complete); duplicateFormat[0].resources[
 assert.throws(() => validateDays(duplicateFormat), /one video and one article/);
 const missingFocus = structuredClone(complete); delete missingFocus[0].resources[0].focus;
 assert.throws(() => validateDays(missingFocus), /guidance/);
+const missingPrerequisites = structuredClone(complete); delete missingPrerequisites[0].prerequisites;
+assert.throws(() => validateDays(missingPrerequisites), /prerequisites list/);
+const invalidPrerequisite = structuredClone(complete); invalidPrerequisite[0].prerequisites = [{ ...days[1].prerequisites[0], focus: '' }];
+assert.throws(() => validateDays(invalidPrerequisite), /viewing guidance/);
+const nonYoutubePrerequisite = structuredClone(complete); nonYoutubePrerequisite[0].prerequisites = [{ ...days[1].prerequisites[0], url: 'https://youtube.com.example.org/video' }];
+assert.throws(() => validateDays(nonYoutubePrerequisite), /HTTPS YouTube URL/);
+const insecurePrerequisite = structuredClone(complete); insecurePrerequisite[0].prerequisites = [{ ...days[1].prerequisites[0], url: 'http://youtube.com/watch?v=example' }];
+assert.throws(() => validateDays(insecurePrerequisite), /HTTPS YouTube URL/);
 const pendingWithContent = structuredClone(days); pendingWithContent[0] = { day: 1, title: null, summary: ['Unexpected'], resources: [] };
 assert.throws(() => validateDays(pendingWithContent), /empty content/);
 const tooLong = structuredClone(days); tooLong[0].minutes = 61;
@@ -79,5 +94,7 @@ const invalidCheck = structuredClone(days); invalidCheck[0].questions[0].answer 
 assert.throws(() => validateDays(invalidCheck), /knowledge checks/);
 const pending = Array.from({ length: 31 }, (_, index) => ({ day: index + 1, title: null, summary: [], resources: [] }));
 assert.equal(validateDays(pending).length, 31);
+const pendingWithPrerequisite = structuredClone(pending); pendingWithPrerequisite[0].prerequisites = days[1].prerequisites;
+assert.throws(() => validateDays(pendingWithPrerequisite), /pending topics must leave it empty/);
 
-console.log('Passed: all 31 source topics, introductions, five phases, 62 resources, review access, scheduled date boundaries, and content validation.');
+console.log('Passed: all 31 topics, prerequisite links, 62 main resources, knowledge checks, review access, and scheduled date boundaries.');

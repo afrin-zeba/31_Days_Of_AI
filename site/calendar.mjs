@@ -36,6 +36,9 @@ export function validateDays(days) {
     if (!pending && (entry.resources.length !== 2 || !['Article', 'Video'].every(format => entry.resources.some(resource => resource?.format === format)))) {
       throw new Error('Add one video and one article per topic.');
     }
+    if ((!pending && !Array.isArray(entry.prerequisites)) || (pending && entry.prerequisites !== undefined && (!Array.isArray(entry.prerequisites) || entry.prerequisites.length))) {
+      throw new Error('Every topic needs a prerequisites list; pending topics must leave it empty.');
+    }
     if (!pending) {
       if (!Number.isInteger(entry.minutes) || entry.minutes < 45 || entry.minutes > 60) throw new Error('Lessons must fit within 45–60 minutes.');
       if (['phase', 'scope'].some(key => typeof entry[key] !== 'string' || !entry[key].trim())) throw new Error('Every lesson needs a phase and learning scope.');
@@ -53,6 +56,15 @@ export function validateDays(days) {
       if (!['Article', 'Video'].includes(resource.format)) throw new Error('Unsupported resource format.');
       if (typeof resource.focus !== 'string' || !resource.focus.trim()) throw new Error('Every resource needs reading or viewing guidance.');
       if (new URL(resource.url).protocol !== 'https:') throw new Error('Resource URLs must use HTTPS.');
+    }
+    for (const prerequisite of entry.prerequisites ?? []) {
+      if (!prerequisite || ['concept', 'title', 'publisher', 'url', 'focus'].some(key => typeof prerequisite[key] !== 'string' || !prerequisite[key].trim())) {
+        throw new Error('Every prerequisite needs a concept, title, publisher, URL, and viewing guidance.');
+      }
+      const url = new URL(prerequisite.url);
+      if (url.protocol !== 'https:' || !['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(url.hostname)) {
+        throw new Error('Prerequisite videos must use an HTTPS YouTube URL.');
+      }
     }
   }
   return days;

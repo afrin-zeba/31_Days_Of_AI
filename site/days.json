@@ -12,10 +12,10 @@
     "resources": [
       {
         "format": "Video",
-        "title": "Byte Pair Encoding Tokenization",
-        "publisher": "Hugging Face",
-        "url": "https://www.youtube.com/watch?v=HEikzVL-lZU",
-        "focus": "Watch how BPE is trained on text and then used to tokenize it."
+        "title": "1 5 Byte Pair Encoding",
+        "publisher": "From Languages to Information",
+        "url": "https://youtu.be/tOMjTCO0htA?si=cb1H_iR3Fgb_EaOc",
+        "focus": "Watch the explanation of byte pair encoding and subword tokenization."
       },
       {
         "format": "Article",
@@ -46,6 +46,15 @@
       {
         "question": "Why can two tokenizers produce different counts?",
         "answer": "Their vocabularies, merge rules, and preprocessing differ."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "LLMs and tokens",
+        "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+        "focus": "Watch 0:00–6:36 to see how LLMs predict text and split input into tokens."
       }
     ]
   },
@@ -97,6 +106,15 @@
         "question": "Does cosine 1 prove two claims are equivalent?",
         "answer": "No; it only indicates matching direction in that embedding space."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Vectors",
+        "title": "Vectors | Chapter 1, Essence of linear algebra",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=fNk_zzaMoSs",
+        "focus": "A visual introduction to vectors."
+      }
     ]
   },
   {
@@ -146,6 +164,15 @@
       {
         "question": "Why can a lower training loss still be misleading?",
         "answer": "The model may overfit or optimize a loss that misses the real task."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Derivatives",
+        "title": "The essence of calculus",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM",
+        "focus": "Build intuition for derivatives before gradients and backpropagation."
       }
     ]
   },
@@ -197,6 +224,15 @@
         "question": "Is attention the entire transformer?",
         "answer": "No; feed-forward layers, residual paths, normalization, and positional information also matter."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Neural networks",
+        "title": "But what is a neural network? | Deep learning chapter 1",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "focus": "Review neurons, layers, and network weights."
+      }
     ]
   },
   {
@@ -246,6 +282,15 @@
       {
         "question": "How does top-p differ from top-k?",
         "answer": "Top-p keeps enough probability mass; top-k keeps a fixed number of candidates."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Probabilities and softmax",
+        "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1342s",
+        "focus": "Watch 22:22–26:03: “Softmax with temperature”."
       }
     ]
   },
@@ -297,6 +342,15 @@
         "question": "Does CUDA run only one operation at a time?",
         "answer": "No; its execution model exposes many parallel threads organized into blocks."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "CPUs and GPUs",
+        "title": "GPUs: Explained",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=LfdK-v0SbGI",
+        "focus": "Review the difference between CPUs and GPUs."
+      }
     ]
   },
   {
@@ -346,6 +400,15 @@
       {
         "question": "What is an epoch?",
         "answer": "One pass over the training dataset, subject to the training pipeline’s sampling rules."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "LLM training and inference",
+        "title": "[1hr Talk] Intro to Large Language Models",
+        "publisher": "Andrej Karpathy",
+        "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g&t=20s",
+        "focus": "Watch 00:20–08:58: “LLM Inference” and “LLM Training”."
       }
     ]
   },
@@ -397,6 +460,22 @@
         "question": "What does merging do?",
         "answer": "It incorporates a suitably scaled adapter update into compatible base weights."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Fine-tuning",
+        "title": "Is Fine-Tuning Still Needed? LLMs, RAG, & LoRA",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=-W2JdSl1v48",
+        "focus": "Review how fine-tuning customizes a model."
+      },
+      {
+        "concept": "Matrix multiplication",
+        "title": "Matrix multiplication as composition | Chapter 4, Essence of linear algebra",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=XkY2DOUCWMU",
+        "focus": "Review matrices and how their transformations compose."
+      }
     ]
   },
   {
@@ -446,6 +525,22 @@
       {
         "question": "Can preference optimization guarantee truthfulness?",
         "answer": "No; its result depends on data quality, objective choice, and evaluation."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Fine-tuning",
+        "title": "Is Fine-Tuning Still Needed? LLMs, RAG, & LoRA",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=-W2JdSl1v48",
+        "focus": "Review how fine-tuning customizes a model."
+      },
+      {
+        "concept": "Loss functions",
+        "title": "What is a Loss Function? Understanding How AI Models Learn",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=v_ueBW_5dLg",
+        "focus": "Understand how a loss measures model error."
       }
     ]
   },
@@ -497,6 +592,15 @@
         "question": "Does a passing verifier imply broad reasoning ability?",
         "answer": "No; the checker may be narrow or exploitable."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "RLHF and rewards",
+        "title": "Reinforcement Learning from Human Feedback (RLHF) Explained",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=T_X4XFwKX8k",
+        "focus": "Review reward functions, policies, and feedback."
+      }
     ]
   },
   {
@@ -546,6 +650,22 @@
       {
         "question": "What must be evaluated after distillation?",
         "answer": "Student task quality, failure modes, and the intended latency/memory trade-off."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Neural networks",
+        "title": "But what is a neural network? | Deep learning chapter 1",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "focus": "Review neurons, layers, and network weights."
+      },
+      {
+        "concept": "Probabilities and softmax",
+        "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1342s",
+        "focus": "Watch 22:22–26:03: “Softmax with temperature”."
       }
     ]
   },
@@ -597,6 +717,15 @@
         "question": "Why can quantization reduce quality?",
         "answer": "Rounding and limited representable values distort learned computations."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Binary numbers",
+        "title": "50 Seconds on Binary",
+        "publisher": "CS50 (Harvard)",
+        "url": "https://www.youtube.com/watch?v=Kka06ZPJnBA",
+        "focus": "A quick refresher on bits and binary representation."
+      }
     ]
   },
   {
@@ -646,6 +775,15 @@
       {
         "question": "Why is balancing expert load useful?",
         "answer": "It limits bottlenecks, dropped/rerouted work, and underused experts."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Neural networks",
+        "title": "But what is a neural network? | Deep learning chapter 1",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "focus": "Review neurons, layers, and network weights."
       }
     ]
   },
@@ -697,6 +835,15 @@
         "question": "Why distinguish latency from throughput?",
         "answer": "A serving change can improve total work per second while making individual requests wait longer."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Transformer attention",
+        "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+        "focus": "Watch 0:00–11:08 for the embeddings recap and attention pattern."
+      }
     ]
   },
   {
@@ -746,6 +893,15 @@
       {
         "question": "Can a server replace an HTTP status after streaming has begun?",
         "answer": "Usually not; design stream-level completion/error handling."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Python, APIs, and JSON",
+        "title": "CS50P - Lecture 4 - Libraries",
+        "publisher": "CS50 (Harvard)",
+        "url": "https://www.youtube.com/watch?v=MztLZWibctI&t=3206s",
+        "focus": "Watch 53:26–1:10:06: “APIs, requests, JSON”."
       }
     ]
   },
@@ -797,6 +953,15 @@
         "question": "Can schema constraints validate the truth of a claim?",
         "answer": "No; semantic correctness requires separate checks."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "APIs",
+        "title": "What Is an API? Types, Uses, & AI Integration",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=Qw8qVSZEWBc",
+        "focus": "Review how applications communicate through APIs."
+      }
     ]
   },
   {
@@ -846,6 +1011,15 @@
       {
         "question": "Why retain chunk provenance?",
         "answer": "To cite, inspect, filter, and update the evidence used by the application."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Embeddings and vector search",
+        "title": "What is a Vector Database?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=t9IDoenf-lo",
+        "focus": "Review vectors, embeddings, and similarity search."
       }
     ]
   },
@@ -897,6 +1071,15 @@
         "question": "What does RRF use instead of raw score scales?",
         "answer": "Each document’s rank in the contributing result lists."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Retrieval-augmented generation",
+        "title": "What is Retrieval-Augmented Generation (RAG)?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+        "focus": "Review how retrieval supplies context to a language model."
+      }
     ]
   },
   {
@@ -946,6 +1129,15 @@
       {
         "question": "Why audit an LLM judge?",
         "answer": "Position, verbosity, preference, and other biases can distort its ratings."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Large language models",
+        "title": "How Large Language Models Work",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=5sLYAQS9sWQ",
+        "focus": "Review the basic purpose and operation of an LLM."
       }
     ]
   },
@@ -997,6 +1189,15 @@
         "question": "Does native audio guarantee low end-to-end latency?",
         "answer": "No; model, transport, buffering, and application design still matter."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Large language models",
+        "title": "How Large Language Models Work",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=5sLYAQS9sWQ",
+        "focus": "Review the basic purpose and operation of an LLM."
+      }
     ]
   },
   {
@@ -1046,6 +1247,15 @@
       {
         "question": "Does discovering a tool authorize its execution?",
         "answer": "No; the host/application still applies consent and permission rules."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Tool calling",
+        "title": "What is Tool Calling? Connecting LLMs to Your Data",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=h8gMhXYAv1k",
+        "focus": "Review how language models connect to external tools and data."
       }
     ]
   },
@@ -1097,6 +1307,15 @@
         "question": "Does adding more agents guarantee better results?",
         "answer": "No; coordination overhead and compounded failure can outweigh specialization."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "AI agents",
+        "title": "What are AI Agents?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=F8NKVhkZZWI",
+        "focus": "Review how agents combine models with tools and external data."
+      }
     ]
   },
   {
@@ -1146,6 +1365,22 @@
       {
         "question": "What should survive a process restart?",
         "answer": "Enough verified progress and state to resume or reconcile actions safely."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "AI agents",
+        "title": "What are AI Agents?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=F8NKVhkZZWI",
+        "focus": "Review how agents combine models with tools and external data."
+      },
+      {
+        "concept": "Tool calling",
+        "title": "What is Tool Calling? Connecting LLMs to Your Data",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=h8gMhXYAv1k",
+        "focus": "Review how language models connect to external tools and data."
       }
     ]
   },
@@ -1197,6 +1432,15 @@
         "question": "Why retrieve memory selectively?",
         "answer": "Irrelevant or stale records consume budget and can mislead the model."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Context windows",
+        "title": "What is a Context Window? Unlocking LLM Secrets",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=-QVoIxEpFkM",
+        "focus": "Review the information a model can use in a conversation."
+      }
     ]
   },
   {
@@ -1246,6 +1490,22 @@
       {
         "question": "Why repeat an evaluation task?",
         "answer": "Agent behavior can vary between runs, so one pass can overstate reliability."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "LLM evaluation",
+        "title": "LLM as a Judge: Scaling AI Evaluation Strategies",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=trfUBIDeI1Y",
+        "focus": "Review one way to evaluate language-model outputs."
+      },
+      {
+        "concept": "Agent harnesses",
+        "title": "Agent Harness explained in 8min..",
+        "publisher": "Caleb Writes Code",
+        "url": "https://www.youtube.com/watch?v=1a1VXDdIyrk",
+        "focus": "Review the harness, agent loop, and architecture."
       }
     ]
   },
@@ -1297,6 +1557,15 @@
         "question": "Should raw prompts always be logged?",
         "answer": "No; content capture needs deliberate privacy, access, and retention choices."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Observability and tracing",
+        "title": "OpenTelemetry: Simplifying Hybrid Cloud Monitoring",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=hLvwoow3XTk",
+        "focus": "Review telemetry, metrics, and traces before applying them to AI systems."
+      }
     ]
   },
   {
@@ -1346,6 +1615,15 @@
       {
         "question": "Why test benign cases alongside attacks?",
         "answer": "A defense that blocks legitimate work can be unusable even if some attacks fail."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Prompt engineering",
+        "title": "4 Methods of Prompt Engineering",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=1c9iyoVIwDs",
+        "focus": "Review how instructions are supplied to language models."
       }
     ]
   },
@@ -1397,6 +1675,15 @@
         "question": "Can passing all configured checks prove a response is safe?",
         "answer": "No; checks have limited coverage and can fail."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Prompt injection",
+        "title": "What Is a Prompt Injection Attack?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=jrHRe9lSqqA",
+        "focus": "Review how malicious instructions can influence an AI system."
+      }
     ]
   },
   {
@@ -1446,6 +1733,22 @@
       {
         "question": "Does a sandbox replace authorization?",
         "answer": "No; it limits execution effects but does not decide who may perform each action."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Model Context Protocol",
+        "title": "What is MCP? Integrate AI Agents with Databases & APIs",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=eur8dUO9mvE",
+        "focus": "Review how MCP connects agents to tools and data."
+      },
+      {
+        "concept": "Prompt injection",
+        "title": "What Is a Prompt Injection Attack?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=jrHRe9lSqqA",
+        "focus": "Review how malicious instructions can influence an AI system."
       }
     ]
   },
@@ -1497,6 +1800,22 @@
         "question": "Is a clean malware scan a complete provenance guarantee?",
         "answer": "No; it cannot prove all behavior, data quality, or supply-chain assumptions."
       }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Machine learning",
+        "title": "What is Machine Learning?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=9gGnTQTYNaE",
+        "focus": "Review how models learn from data."
+      },
+      {
+        "concept": "Retrieval-augmented generation",
+        "title": "What is Retrieval-Augmented Generation (RAG)?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+        "focus": "Review how retrieval supplies context to a language model."
+      }
     ]
   },
   {
@@ -1546,6 +1865,22 @@
       {
         "question": "Does a perfect score on a tiny suite prove security?",
         "answer": "No; expand coverage based on risk and retain the limits of the evidence."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Prompt injection",
+        "title": "What Is a Prompt Injection Attack?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=jrHRe9lSqqA",
+        "focus": "Review how malicious instructions can influence an AI system."
+      },
+      {
+        "concept": "LLM security and jailbreaks",
+        "title": "[1hr Talk] Intro to Large Language Models",
+        "publisher": "Andrej Karpathy",
+        "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g&t=2743s",
+        "focus": "Watch 45:43–51:30: “LLM Security Intro” and “Jailbreaks”."
       }
     ]
   }

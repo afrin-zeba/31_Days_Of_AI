@@ -56,6 +56,19 @@ function openResources(entry, trigger) {
   document.querySelector('#resource-title').textContent = entry.title;
   document.querySelector('#lesson-meta').textContent = `${entry.phase} · ${entry.minutes} minutes total`;
   document.querySelector('#resource-summary').replaceChildren(element('p', '', entry.intro.join(' ')));
+  document.querySelector('#prerequisite-hint').textContent = entry.prerequisites.length
+    ? 'New to these concepts? Watch these refreshers first. They add to the lesson time.'
+    : 'No prerequisites needed for this topic.';
+  document.querySelector('#prerequisite-list').replaceChildren(...entry.prerequisites.map(prerequisite => {
+    const item = element('li');
+    const link = element('a', 'resource-link');
+    link.href = prerequisite.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.append(element('small', '', `${prerequisite.concept.toUpperCase()} · YOUTUBE · ${prerequisite.publisher}`), element('strong', '', prerequisite.title), element('span', 'resource-focus', prerequisite.focus));
+    item.append(link);
+    return item;
+  }));
   document.querySelector('#resource-list').replaceChildren(...entry.resources.map(resource => {
     const item = element('li');
     const link = element('a', 'resource-link');
