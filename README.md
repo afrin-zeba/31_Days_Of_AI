@@ -1,6 +1,7 @@
 # 31 Days of AI
 
-A festive advent calendar for learning about AI throughout December 2026. Flip a date to discover a topic, a short introduction, optional prerequisite videos, a video, an article, and a knowledge check.
+A festive advent calendar for learning about AI throughout December 2026. Flip a date to discover a topic, a short introduction, a video, an article, and a knowledge check. 
+Access it here - https://31daysofai.netlify.app/
 
 ![Preview of the 31 Days of AI calendar](site-preview.jpg)
 
@@ -22,5 +23,4 @@ Each published day contains:
 - **summary**: two short statements displayed on the flipped calendar card.
 - **questions**: the original 3–5 knowledge checks with expandable answers.
 - **intro**: 6–7 short sentences explaining what the topic is and why it matters
-- **prerequisites**: optional YouTube refreshers for concepts that help prepare for the topic; these take extra time beyond the lesson.
 - **resources**: exactly one video and one article, each with an HTTPS link, publisher, and focused reading or viewing guidance. Article guidance names sections on the linked page; video guidance identifies the content or a specific chapter.
