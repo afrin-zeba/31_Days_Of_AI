@@ -1,6 +1,7 @@
 # 31 Days of AI
 
-A festive advent calendar for learning about AI throughout December 2026. Flip a date to discover a topic, a short introduction, a video, an article, and a knowledge check. All 31 days are currently open for review.
+A festive advent calendar for learning about AI throughout December 2026. Flip a date to discover a topic, a short introduction, a video, an article, and a knowledge check. 
+Access it here - https://31daysofai.netlify.app/
 
 ![Preview of the 31 Days of AI calendar](site-preview.jpg)
 
