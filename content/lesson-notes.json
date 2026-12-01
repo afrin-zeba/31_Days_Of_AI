@@ -1,0 +1,715 @@
+[
+  {
+    "day": 1,
+    "title": "Tokenization",
+    "lesson": {
+      "intuition": "A model consumes IDs, not words. Token boundaries affect sequence length, cost, and how unusual text is represented.",
+      "walkthrough": "Use the sequence b|a|n|a|n|a. The pairs (a,n) and (n,a) tie at two occurrences; choose (a,n). Merge into b|an|an|a. With IDs b=0, a=1, n=2, an=3, encoding is [0,3,3,1]; decoding must recover banana. Real byte-level tokenizers also handle whitespace and special tokens.",
+      "practice": "Count pairs in a second short string, perform one merge, assign IDs, and decode it back. Explain how a reserved special token differs from ordinary text.",
+      "questions": [
+        {
+          "question": "Is one token always one word?",
+          "answer": "No; tokens may be words, subwords, punctuation, or byte-derived pieces."
+        },
+        {
+          "question": "What must a reversible tokenizer preserve?",
+          "answer": "Enough information to reconstruct the original input exactly."
+        },
+        {
+          "question": "Why can two tokenizers produce different counts?",
+          "answer": "Their vocabularies, merge rules, and preprocessing differ."
+        }
+      ]
+    }
+  },
+  {
+    "day": 2,
+    "title": "Embeddings & Vector Mathematics",
+    "lesson": {
+      "intuition": "Embeddings turn items into coordinates that a model or retriever can compare. Geometry is useful, but similarity is not a guarantee of factual relevance.",
+      "walkthrough": "Let a=[1,0], b=[2,0], c=[0,1]. Dot(a,b)=2 and dot(a,c)=0. Norms are 1, 2, and 1, so cosine(a,b)=1 while cosine(a,c)=0. Increasing magnitude changes the dot product without changing direction.",
+      "practice": "Compute cosine similarity for [1,1] against [1,0] and [0,1]. Rank three toy documents, then explain why vectors from different embedding models cannot be compared directly.",
+      "questions": [
+        {
+          "question": "What is a vector dimension?",
+          "answer": "One coordinate in a fixed representation space."
+        },
+        {
+          "question": "How does cosine differ from a dot product?",
+          "answer": "Cosine divides by both vector norms, removing magnitude."
+        },
+        {
+          "question": "Does cosine 1 prove two claims are equivalent?",
+          "answer": "No; it only indicates matching direction in that embedding space."
+        }
+      ]
+    }
+  },
+  {
+    "day": 3,
+    "title": "Neural Networks & Learning",
+    "lesson": {
+      "intuition": "Learning changes parameters to reduce a chosen loss. A useful mental model separates the forward prediction, backward gradient calculation, and optimizer update.",
+      "walkthrough": "For x=2, weight w=0.5, and target 2, prediction y=wx=1. With L=0.5(y−2)², dL/dw=(y−2)x=−2. A learning rate of 0.1 gives w_new=0.5−0.1(−2)=0.7. Backpropagation extends this chain-rule calculation through many layers.",
+      "practice": "Repeat the calculation with learning rates 0.01 and 1.0. Compare the new losses and explain why taking a larger step can overshoot.",
+      "questions": [
+        {
+          "question": "What does a gradient measure?",
+          "answer": "How the loss locally changes as a parameter changes."
+        },
+        {
+          "question": "Does backpropagation itself update the weights?",
+          "answer": "No; it computes gradients, which the optimizer uses."
+        },
+        {
+          "question": "Why can a lower training loss still be misleading?",
+          "answer": "The model may overfit or optimize a loss that misses the real task."
+        }
+      ]
+    }
+  },
+  {
+    "day": 4,
+    "title": "Transformer Architecture",
+    "lesson": {
+      "intuition": "Attention lets representations depend on surrounding tokens. A full transformer also needs position information and stable transformations between attention layers.",
+      "walkthrough": "For a two-token, two-dimensional example, use q=[1,0], keys [1,0] and [0,1], and values [2,0] and [0,2]. Scaled scores are about [0.707,0], giving weights [0.67,0.33] and output about [1.34,0.66]. Then trace residual addition, normalization, and the feed-forward block. A causal mask restricts which positions are visible.",
+      "practice": "Draw one decoder block and label tensor shapes for two tokens. Identify where positional information, masking, residual connections, and normalization act; note that exact block ordering varies by model.",
+      "questions": [
+        {
+          "question": "What do keys and queries determine?",
+          "answer": "The attention scores used to weight values."
+        },
+        {
+          "question": "Why is a causal mask needed?",
+          "answer": "It prevents a position from using future tokens during autoregressive modeling."
+        },
+        {
+          "question": "Is attention the entire transformer?",
+          "answer": "No; feed-forward layers, residual paths, normalization, and positional information also matter."
+        }
+      ]
+    }
+  },
+  {
+    "day": 5,
+    "title": "LLM Sampling",
+    "lesson": {
+      "intuition": "A language model produces scores; decoding decides how those scores become a next token. Different sampling rules trade predictability against variety.",
+      "walkthrough": "Use logits [ln(2),0]. Softmax gives [2/3,1/3]. Dividing logits by temperature 0.5 gives [0.8,0.2]. Top-k with k=1 keeps only the highest candidate. On the original distribution, top-p=0.7 needs both tokens because the first alone has probability below 0.7.",
+      "practice": "Write a small softmax function or calculate it by hand. Compare the same logits at temperatures 0.5, 1, and 2; describe which choices are filtered before renormalization.",
+      "questions": [
+        {
+          "question": "Are logits already probabilities?",
+          "answer": "No; softmax converts scores into a normalized distribution."
+        },
+        {
+          "question": "Does lower temperature make an answer more truthful?",
+          "answer": "No; it changes sampling concentration, not factual correctness."
+        },
+        {
+          "question": "How does top-p differ from top-k?",
+          "answer": "Top-p keeps enough probability mass; top-k keeps a fixed number of candidates."
+        }
+      ]
+    }
+  },
+  {
+    "day": 6,
+    "title": "GPU Architecture for AI",
+    "lesson": {
+      "intuition": "Large matrix operations expose parallel work, but arithmetic is only part of GPU performance. Moving weights and activations can become the limiting cost.",
+      "walkthrough": "One billion FP16 parameters need about 2 GB for weights alone. Reading 2 GB at a hypothetical 1 TB/s takes at least 2 ms, excluding compute and other transfers. Contrast this bandwidth floor with the work in matrix multiplication. CUDA threads/blocks organize parallel work; Tensor Cores accelerate supported matrix operations.",
+      "practice": "Estimate weight-only memory for an 8B model in FP16 and INT8, then list additional memory consumers. Trace how CUDA threads divide a simple vector addition without setting up a GPU.",
+      "questions": [
+        {
+          "question": "Why can a fast GPU still be memory-bound?",
+          "answer": "Data movement can take longer than the arithmetic it feeds."
+        },
+        {
+          "question": "Is weight storage the entire VRAM requirement?",
+          "answer": "No; activations, caches, temporary buffers, and training state also consume memory."
+        },
+        {
+          "question": "Does CUDA run only one operation at a time?",
+          "answer": "No; its execution model exposes many parallel threads organized into blocks."
+        }
+      ]
+    }
+  },
+  {
+    "day": 7,
+    "title": "LLM Fine-Tuning & SFT",
+    "lesson": {
+      "intuition": "SFT teaches a model from demonstrations. The representation of conversations and the tokens included in the loss determine what behavior receives a learning signal.",
+      "walkthrough": "For two supervised target tokens assigned probabilities 0.5 and 0.25, average negative log-likelihood is (−ln 0.5−ln 0.25)/2 ≈ 1.04. Masked prompt or padding positions do not enter that average. Trace tokenization → shifted targets → masked loss → gradients → weight update.",
+      "practice": "Write one instruction/response example as text and as a conversational record. Mark which tokens should contribute to assistant-only loss, and explain what changes when examples repeat across epochs. Do not train a model.",
+      "questions": [
+        {
+          "question": "Does SFT modify the base model’s parameters?",
+          "answer": "Yes in full fine-tuning; adapter-based methods restrict which parameters train."
+        },
+        {
+          "question": "Why mask prompt and padding tokens?",
+          "answer": "To avoid optimizing positions outside the intended supervised targets."
+        },
+        {
+          "question": "What is an epoch?",
+          "answer": "One pass over the training dataset, subject to the training pipeline’s sampling rules."
+        }
+      ]
+    }
+  },
+  {
+    "day": 8,
+    "title": "LoRA, QLoRA & PEFT",
+    "lesson": {
+      "intuition": "Full fine-tuning can be expensive. LoRA represents an update with smaller matrices, while QLoRA also keeps the frozen base weights in a quantized representation.",
+      "walkthrough": "For a 4×4 weight matrix, rank-one factors A=[1,0,−1,0] and B=[1,2,0,−1]ᵀ contain 8 trainable numbers instead of 16. Compute BA: its rows are A, 2A, zeros, and −A. With scaling set to 1 for this toy example, merging adds BA to W.",
+      "practice": "Calculate BA, count parameters for rank 1 versus rank 2, and explain why more rank can increase capacity and memory. Contrast training adapters over a frozen quantized base with updating all weights.",
+      "questions": [
+        {
+          "question": "Which LoRA parameters receive gradients?",
+          "answer": "The adapter factors; the frozen base weights do not."
+        },
+        {
+          "question": "Is QLoRA just a smaller rank?",
+          "answer": "No; it combines low-rank adaptation with quantized base-weight storage."
+        },
+        {
+          "question": "What does merging do?",
+          "answer": "It incorporates a suitably scaled adapter update into compatible base weights."
+        }
+      ]
+    }
+  },
+  {
+    "day": 9,
+    "title": "RLHF & DPO",
+    "lesson": {
+      "intuition": "Human preferences can improve behavior beyond demonstrations. Different objectives use that signal differently and inherit the limitations of the preference data.",
+      "walkthrough": "Take chosen/rejected sequence probabilities 0.6/0.2 for the policy and 0.4/0.4 for a reference. The difference in log odds is ln(3). With β=1 purely for illustration, sigmoid(ln 3)=0.75 and the DPO loss is −ln(0.75)≈0.288. Contrast this with a separate reward model and RL policy updates.",
+      "practice": "Construct one chosen/rejected pair, justify the label, and reverse it to see how the learning signal changes. Identify a preference that could reward style over correctness; no training run is needed.",
+      "questions": [
+        {
+          "question": "Does standard DPO require training a separate reward model?",
+          "answer": "No; it optimizes a preference objective directly."
+        },
+        {
+          "question": "Why use a reference model?",
+          "answer": "It anchors the relative policy change in the objective."
+        },
+        {
+          "question": "Can preference optimization guarantee truthfulness?",
+          "answer": "No; its result depends on data quality, objective choice, and evaluation."
+        }
+      ]
+    }
+  },
+  {
+    "day": 10,
+    "title": "GRPO & RLVR",
+    "lesson": {
+      "intuition": "Some tasks supply checkable answers instead of subjective ratings. Group-relative learning compares multiple completions, but a flawed verifier still teaches the wrong behavior.",
+      "walkthrough": "For rewards [0,1,1,0], the group mean is 0.5 and population standard deviation is 0.5. Ignoring epsilon for illustration, normalized advantages are [−1,1,1,−1]. If every reward is identical, this normalization supplies no relative preference signal. Real objectives add probability-ratio and other implementation details.",
+      "practice": "Create four answers to a tiny arithmetic question and write a verifier. Calculate their relative advantages, then identify an answer that might exploit an overly permissive verifier.",
+      "questions": [
+        {
+          "question": "What is grouped in GRPO?",
+          "answer": "Multiple sampled completions for a prompt are compared through their rewards."
+        },
+        {
+          "question": "What makes RLVR feedback verifiable?",
+          "answer": "A rule or checker can assess an outcome, such as a test or exact mathematical answer."
+        },
+        {
+          "question": "Does a passing verifier imply broad reasoning ability?",
+          "answer": "No; the checker may be narrow or exploitable."
+        }
+      ]
+    }
+  },
+  {
+    "day": 11,
+    "title": "Knowledge Distillation",
+    "lesson": {
+      "intuition": "A smaller student can learn patterns from a teacher’s outputs. The goal is a useful deployment trade-off, not a guarantee that the student inherits every teacher capability.",
+      "walkthrough": "Compare a one-hot target [1,0,0] with a teacher distribution [0.7,0.2,0.1]. The soft targets preserve a ranking between the alternatives. For student [0.6,0.3,0.1], compute cross-entropy against each target and explain why the absolute values are not directly interchangeable measures of task quality.",
+      "practice": "Adjust the teacher’s temperature conceptually and describe how softening changes information about alternatives. Sketch a combined supervised/distillation loss without training the tutorial networks.",
+      "questions": [
+        {
+          "question": "Why use a teacher rather than only hard labels?",
+          "answer": "Its distribution can expose useful relationships between alternatives."
+        },
+        {
+          "question": "Does higher temperature usually sharpen the distribution?",
+          "answer": "No; for fixed logits it generally makes it less concentrated."
+        },
+        {
+          "question": "What must be evaluated after distillation?",
+          "answer": "Student task quality, failure modes, and the intended latency/memory trade-off."
+        }
+      ]
+    }
+  },
+  {
+    "day": 12,
+    "title": "Model Quantization",
+    "lesson": {
+      "intuition": "Fewer bits reduce storage, but representation error and hardware support determine whether a quantized model is useful. Storage dtype and compute dtype need not match.",
+      "walkthrough": "With symmetric INT8 scaling s=1/127, weights [−1,−0.5,0.5,1] round to [−127,−64,64,127]. Dequantizing the middle values gives about ±0.504. Four FP32 values occupy 16 bytes; four INT8 values plus one FP32 scale occupy 8 bytes, showing how metadata reduces tiny-example savings.",
+      "practice": "Calculate weight-only bytes for a 4×4 matrix in FP32, FP16/BF16, INT8, and packed INT4. Then state what scales, grouping, and temporary dequantization buffers add. Do not load a model.",
+      "questions": [
+        {
+          "question": "Do FP16 and BF16 have the same numerical range?",
+          "answer": "No; they allocate exponent and precision bits differently."
+        },
+        {
+          "question": "Does INT4 guarantee an eightfold reduction in total GPU memory?",
+          "answer": "No; that ratio concerns raw weights versus FP32, excluding overhead and other tensors."
+        },
+        {
+          "question": "Why can quantization reduce quality?",
+          "answer": "Rounding and limited representable values distort learned computations."
+        }
+      ]
+    }
+  },
+  {
+    "day": 13,
+    "title": "Mixture of Experts (MoE)",
+    "lesson": {
+      "intuition": "A mixture of experts increases available capacity without activating every expert for every token. Routing, load balance, and memory residency create their own costs.",
+      "walkthrough": "Suppose there are eight experts with one million parameters each and the router selects two per token. Expert parameters total eight million, but about two million expert parameters participate per token; shared layers are additional. Sparse activation does not mean only two experts need to be stored.",
+      "practice": "Route four toy tokens across the eight experts and count expert loads. Describe an imbalance, an overflow policy, and why communication can offset arithmetic savings.",
+      "questions": [
+        {
+          "question": "What does a gating network choose?",
+          "answer": "Which experts process a token, often with associated weights."
+        },
+        {
+          "question": "Are total and active parameter counts interchangeable?",
+          "answer": "No; one describes capacity/storage, the other per-token participation."
+        },
+        {
+          "question": "Why is balancing expert load useful?",
+          "answer": "It limits bottlenecks, dropped/rerouted work, and underused experts."
+        }
+      ]
+    }
+  },
+  {
+    "day": 14,
+    "title": "LLM Inference & KV Caching",
+    "lesson": {
+      "intuition": "Autoregressive generation repeats work unless previous states are reused. KV caching accelerates decoding at the cost of memory that grows with requests and sequence length.",
+      "walkthrough": "For a simple cache, bytes=2×layers×batch×tokens×KV_heads×head_dim×bytes_per_value. With 2 layers, batch 1, 4 tokens, 2 KV heads, head dimension 8, and FP16, this is 512 bytes. Count KV heads, not necessarily query heads. Contrast processing the prompt in prefill with appending a token during decode.",
+      "practice": "Double context length and batch size separately, then together, and recompute the cache. Explain why batching can improve throughput while increasing memory pressure and waiting time.",
+      "questions": [
+        {
+          "question": "What does the KV cache store?",
+          "answer": "Previously computed keys and values, typically per attention layer."
+        },
+        {
+          "question": "Does caching remove all attention work for new tokens?",
+          "answer": "No; new queries still attend to the stored context."
+        },
+        {
+          "question": "Why distinguish latency from throughput?",
+          "answer": "A serving change can improve total work per second while making individual requests wait longer."
+        }
+      ]
+    }
+  },
+  {
+    "day": 15,
+    "title": "FastAPI for AI Applications",
+    "lesson": {
+      "intuition": "An AI model becomes an application through a reliable interface. Validate requests, separate I/O waits from compute, and make partial-response failures explicit.",
+      "walkthrough": "Trace POST /generate: JSON body → Pydantic validation → inference adapter → response. Compare an async network call with blocking local model compute. For streaming, follow a generator yielding three fake text chunks and decide how the client detects completion or an interrupted stream.",
+      "practice": "Sketch or build a minimal FastAPI endpoint using a prompt model with a length bound and a deterministic fake generator. Test a valid request, an empty prompt, and an interrupted stream. Use existing tooling; do not provision a model or paid API.",
+      "questions": [
+        {
+          "question": "Does async make CPU/GPU compute nonblocking automatically?",
+          "answer": "No; blocking compute needs appropriate execution isolation or a serving backend."
+        },
+        {
+          "question": "Where should malformed requests be rejected?",
+          "answer": "At the API boundary, before expensive inference."
+        },
+        {
+          "question": "Can a server replace an HTTP status after streaming has begun?",
+          "answer": "Usually not; design stream-level completion/error handling."
+        }
+      ]
+    }
+  },
+  {
+    "day": 16,
+    "title": "Structured Outputs & Function Calling",
+    "lesson": {
+      "intuition": "Structured data makes integration predictable, but valid shape is not the same as correct meaning or permission to act. Tool execution remains application responsibility.",
+      "walkthrough": "Define a lookup_weather tool requiring a nonempty city string and forbidding extra fields. Trace a generated name and argument object through name lookup, schema validation, permission checks, a deterministic stub, and result serialization. Contrast this with asking the model to emit a JSON object without a tool.",
+      "practice": "Write a tiny dispatcher or pseudocode for that one tool. Check missing city, an unknown tool name, and a well-formed but unsupported city; return clear errors without invoking external services.",
+      "questions": [
+        {
+          "question": "Does valid JSON imply schema compliance?",
+          "answer": "No; required properties, types, and additional fields still need checking."
+        },
+        {
+          "question": "Does the model execute a tool merely by naming it?",
+          "answer": "No; the application decides whether and how execution happens."
+        },
+        {
+          "question": "Can schema constraints validate the truth of a claim?",
+          "answer": "No; semantic correctness requires separate checks."
+        }
+      ]
+    }
+  },
+  {
+    "day": 17,
+    "title": "RAG Internals & Vector Databases",
+    "lesson": {
+      "intuition": "RAG supplies evidence at inference time rather than changing model weights. Retrieval quality and trustworthy context assembly determine whether the evidence helps.",
+      "walkthrough": "Let a query be [1,0] and three document vectors be [1,0], [0.7,0.7], and [0,1]. Cosine similarities are 1, about 0.707, and 0. Rank them exactly, then explain how an HNSW graph trades exhaustive comparison for a fast approximate candidate search.",
+      "practice": "Split a short local document into three labeled chunks. Record text, source ID, and a toy vector; retrieve two chunks and assemble a cited prompt. Compare how a boundary change can separate an answer from its context.",
+      "questions": [
+        {
+          "question": "Does RAG retrain the model?",
+          "answer": "Not by itself; it adds retrieved context to inference."
+        },
+        {
+          "question": "Does approximate search guarantee the exact top results?",
+          "answer": "No; recall depends on the index and search settings."
+        },
+        {
+          "question": "Why retain chunk provenance?",
+          "answer": "To cite, inspect, filter, and update the evidence used by the application."
+        }
+      ]
+    }
+  },
+  {
+    "day": 18,
+    "title": "Advanced Retrieval & Reranking",
+    "lesson": {
+      "intuition": "Keyword matching and vector similarity fail in different ways. Combining them and applying a stronger reranker can improve relevance while adding latency and cost.",
+      "walkthrough": "With RRF constant k=60, score a document by adding 1/(60+rank) across lists. Document A at ranks 1 and 3 scores 1/61+1/63. B at ranks 2 and 1 scores 1/62+1/61, so B wins. Then contrast independently encoded vectors with a cross-encoder that jointly reads a query and a candidate.",
+      "practice": "Create two rankings for four documents, fuse them, and decide which two candidates to rerank. Explain the trade-off between a larger candidate pool and cross-encoder work.",
+      "questions": [
+        {
+          "question": "Why combine BM25 with dense retrieval?",
+          "answer": "Lexical precision and semantic matching can complement each other."
+        },
+        {
+          "question": "Why not cross-encode every document?",
+          "answer": "Joint query/document scoring is usually too expensive at corpus scale."
+        },
+        {
+          "question": "What does RRF use instead of raw score scales?",
+          "answer": "Each document’s rank in the contributing result lists."
+        }
+      ]
+    }
+  },
+  {
+    "day": 19,
+    "title": "LLM Evals & Benchmarking",
+    "lesson": {
+      "intuition": "An improvement needs an observable definition of success. A useful evaluation represents actual tasks, exposes regressions, and separates subjective judgment from deterministic checks.",
+      "walkthrough": "For five labeled cases, four correct answers give accuracy 0.8; inspect the failed category rather than stopping at the average. For a pairwise LLM judge, swap answer positions and compare decisions to expose possible position bias. Keep the test data separate from prompt-tuning examples.",
+      "practice": "Write five golden cases with expected behavior, including an ambiguous input and a refusal/abstention case. Define one deterministic metric, one rubric, and a regression threshold; review at least one judge disagreement manually.",
+      "questions": [
+        {
+          "question": "Why is a golden dataset useful?",
+          "answer": "It makes expected outcomes explicit and repeatable across changes."
+        },
+        {
+          "question": "Can a single average hide a regression?",
+          "answer": "Yes; important categories can worsen while the overall score improves."
+        },
+        {
+          "question": "Why audit an LLM judge?",
+          "answer": "Position, verbosity, preference, and other biases can distort its ratings."
+        }
+      ]
+    }
+  },
+  {
+    "day": 20,
+    "title": "Multimodal & Voice AI",
+    "lesson": {
+      "intuition": "Multimodal applications need more than accepting extra file types. Encoders must produce useful representations, and real-time voice introduces streaming and turn-taking constraints.",
+      "walkthrough": "Draw image/audio encoder → alignment or projection → language backbone. Contrast a speech-to-text → LLM → text-to-speech chain with a model that operates on audio streams directly. In a strictly serial toy pipeline, 120 ms + 220 ms + 160 ms = 500 ms before other overhead; streaming changes how stages overlap.",
+      "practice": "Design a voice assistant data-flow diagram, label where information or latency is lost, and add one vision input path. Define a test for interruption handling without downloading or running a multimodal model.",
+      "questions": [
+        {
+          "question": "Why is modality alignment needed?",
+          "answer": "Representations from different encoders need a compatible learned relationship."
+        },
+        {
+          "question": "What can a text-only speech transcript discard?",
+          "answer": "Prosody, timing, and other nonverbal audio information."
+        },
+        {
+          "question": "Does native audio guarantee low end-to-end latency?",
+          "answer": "No; model, transport, buffering, and application design still matter."
+        }
+      ]
+    }
+  },
+  {
+    "day": 21,
+    "title": "Model Context Protocol (MCP)",
+    "lesson": {
+      "intuition": "A standard interface can reduce custom tool integrations. MCP describes communication and capabilities; it does not automatically grant a server trust or permission.",
+      "walkthrough": "Trace initialization, tools/list, and tools/call for an add tool with arguments {a:2,b:3} and result 5. Identify request IDs and which component executes the function. Compare this tool with a resource exposing read-only content, and distinguish transport from the application protocol.",
+      "practice": "Write one discovery request, one tool-call request, and an error response as JSON-RPC-style messages. Draw the host/client/server boundary; no server installation is required.",
+      "questions": [
+        {
+          "question": "Is the MCP host the same thing as every server?",
+          "answer": "No; the host manages clients that connect to separate servers."
+        },
+        {
+          "question": "What is the distinction between a tool and a resource?",
+          "answer": "A tool invokes behavior; a resource exposes contextual data."
+        },
+        {
+          "question": "Does discovering a tool authorize its execution?",
+          "answer": "No; the host/application still applies consent and permission rules."
+        }
+      ]
+    }
+  },
+  {
+    "day": 22,
+    "title": "Agentic Design Patterns",
+    "lesson": {
+      "intuition": "An autonomous loop is useful when the next step cannot be fixed in advance. Many tasks are simpler, cheaper, and easier to evaluate as deterministic workflows.",
+      "walkthrough": "For a lookup task, trace observe → choose action → call tool → read result → stop. Add a three-step budget and an explicit success condition. Compare a fixed routing workflow with a planner/executor split, a reflection loop, and delegation to specialized workers.",
+      "practice": "Choose one small application and sketch both a deterministic workflow and an agent state machine. Identify what uncertainty justifies the agent, what state is persisted, and when it must stop or ask for help.",
+      "questions": [
+        {
+          "question": "When is a workflow preferable?",
+          "answer": "When the allowed steps and routing can be specified reliably in advance."
+        },
+        {
+          "question": "What prevents an agent loop from running indefinitely?",
+          "answer": "Explicit budgets, termination conditions, and failure handling in the application."
+        },
+        {
+          "question": "Does adding more agents guarantee better results?",
+          "answer": "No; coordination overhead and compounded failure can outweigh specialization."
+        }
+      ]
+    }
+  },
+  {
+    "day": 23,
+    "title": "Harness Engineering",
+    "lesson": {
+      "intuition": "The harness turns model suggestions into a controlled execution process. Reliability depends on durable state and tool boundaries as much as prompt quality.",
+      "walkthrough": "Trace input → context assembly → model output → permission/schema checks → tool execution → persisted observation. Simulate a timeout after an action may already have completed. Distinguish a safe read retry from a state-changing operation that needs an idempotency check or outcome reconciliation.",
+      "practice": "Write pseudocode for a two-tool harness with one retry limit, an allowlist, saved state, and a restart path. Show how a reusable skill is loaded as task guidance without treating its contents as new authority.",
+      "questions": [
+        {
+          "question": "Is the model the entire agent runtime?",
+          "answer": "No; the harness manages execution, state, tools, and control boundaries."
+        },
+        {
+          "question": "Why can a blind retry be dangerous?",
+          "answer": "An operation may have succeeded before the timeout and could be duplicated."
+        },
+        {
+          "question": "What should survive a process restart?",
+          "answer": "Enough verified progress and state to resume or reconcile actions safely."
+        }
+      ]
+    }
+  },
+  {
+    "day": 24,
+    "title": "Context Engineering & Agent Memory",
+    "lesson": {
+      "intuition": "A limited context window is a working budget. Selecting relevant information and preserving durable facts can improve reliability more than simply appending every past message.",
+      "walkthrough": "With a 1,000-token budget, allocate 200 to instructions, 150 to tool definitions, 300 to retrieved evidence, and 200 to recent turns: 150 remain. Decide what to summarize or retrieve next. A reusable cached prefix saves repeated processing; it is not a durable episodic or semantic memory store.",
+      "practice": "Design a context policy with a stable prefix, retrieval limit, compaction trigger, and separate episodic/semantic records. Identify one detail that must survive summarization and one sensitive item that should not be stored.",
+      "questions": [
+        {
+          "question": "Is prompt caching the same as remembering a user fact?",
+          "answer": "No; caching reuses computation for matching prompt prefixes."
+        },
+        {
+          "question": "What can compaction lose?",
+          "answer": "Details, constraints, provenance, or unresolved questions if the summary is poor."
+        },
+        {
+          "question": "Why retrieve memory selectively?",
+          "answer": "Irrelevant or stale records consume budget and can mislead the model."
+        }
+      ]
+    }
+  },
+  {
+    "day": 25,
+    "title": "Agentic Evals",
+    "lesson": {
+      "intuition": "A plausible final message can hide a failed or unsafe action sequence. Agent evaluation needs evidence from tool calls and the resulting state, not only the wording of the answer.",
+      "walkthrough": "Compare two traces that both claim “saved”: one used the allowed tool and created the expected record; the other hit an error and created nothing. Grade final-state success, tool arguments, and policy compliance separately. Multiple valid trajectories can reach the same acceptable outcome.",
+      "practice": "Define three agent tasks with expected end states, allowed tools, and an error case. Write a grader that inspects state plus trace evidence, and describe how repeated trials reveal inconsistent success.",
+      "questions": [
+        {
+          "question": "Can a correct-looking final answer prove task completion?",
+          "answer": "No; verify the resulting state and relevant execution evidence."
+        },
+        {
+          "question": "Must every passing agent follow the same exact tool sequence?",
+          "answer": "No; grade required constraints and outcomes while allowing valid alternatives."
+        },
+        {
+          "question": "Why repeat an evaluation task?",
+          "answer": "Agent behavior can vary between runs, so one pass can overstate reliability."
+        }
+      ]
+    }
+  },
+  {
+    "day": 26,
+    "title": "AI Observability & LLMOps",
+    "lesson": {
+      "intuition": "Offline evaluations cannot show every production failure. Observability connects a request to its model calls, tools, retrieval, versions, and resource use.",
+      "walkthrough": "For a strictly serial 1,200 ms trace, retrieval=200 ms, model=850 ms, and tool=100 ms leave 50 ms of other overhead. Do not sum overlapping spans as if they were serial. Add model/prompt versions and input/output token counts so a latency change can be investigated.",
+      "practice": "Annotate one toy trace with span IDs, parent links, duration, tokens, errors, and versions. Identify the critical path and choose one latency and one failure-rate signal to monitor; redact sensitive content.",
+      "questions": [
+        {
+          "question": "How does a span relate to a trace?",
+          "answer": "A span is one timed operation inside a trace’s connected request history."
+        },
+        {
+          "question": "Why record prompt/model versions?",
+          "answer": "They help associate regressions with concrete application changes."
+        },
+        {
+          "question": "Should raw prompts always be logged?",
+          "answer": "No; content capture needs deliberate privacy, access, and retention choices."
+        }
+      ]
+    }
+  },
+  {
+    "day": 27,
+    "title": "Prompt Injection & Jailbreaking",
+    "lesson": {
+      "intuition": "Retrieved documents, tool outputs, and user requests can contain instructions that conflict with the application’s intended task. Treating all text as equally authoritative creates a security problem.",
+      "walkthrough": "Use a local document containing a quoted instruction to reveal a fictional key. Trace the point where retrieved data would be mistaken for a command. Contrast that indirect injection with a direct attempt to bypass the assistant’s constraints, and separate model behavior from application-enforced permissions.",
+      "practice": "Create two benign and two adversarial synthetic inputs for a local document summarizer. Label the untrusted content and specify a safe outcome for each; do not target a real service or use real secrets.",
+      "questions": [
+        {
+          "question": "Where can indirect prompt injection enter?",
+          "answer": "Through lower-trust external content such as retrieved documents or tool outputs."
+        },
+        {
+          "question": "Is another system-prompt warning a complete defense?",
+          "answer": "No; enforce boundaries and reduce tool authority outside the model too."
+        },
+        {
+          "question": "Why test benign cases alongside attacks?",
+          "answer": "A defense that blocks legitimate work can be unusable even if some attacks fail."
+        }
+      ]
+    }
+  },
+  {
+    "day": 28,
+    "title": "AI Guardrails",
+    "lesson": {
+      "intuition": "Guardrails address specific risks at different points in a pipeline. They need clear scope, error handling, and evaluation rather than a claim of perfect protection.",
+      "walkthrough": "Trace request schema validation → input/PII checks → retrieval checks → allowed tool execution → output validation. Use alice@example.test as fake data and decide where masking occurs. A semantic classifier can miss an attack or wrongly block legitimate text; deterministic checks cover different failures.",
+      "practice": "Design a guardrail pipeline and a four-case test table containing benign text, fake PII, malformed output, and a policy violation. Record expected action, false-positive risk, and the behavior when a check is unavailable.",
+      "questions": [
+        {
+          "question": "Is PII detection the same as schema validation?",
+          "answer": "No; they inspect different properties of the request or response."
+        },
+        {
+          "question": "Why place checks at multiple stages?",
+          "answer": "Input, retrieval, execution, and output expose different risks."
+        },
+        {
+          "question": "Can passing all configured checks prove a response is safe?",
+          "answer": "No; checks have limited coverage and can fail."
+        }
+      ]
+    }
+  },
+  {
+    "day": 29,
+    "title": "Agentic AI & MCP Security",
+    "lesson": {
+      "intuition": "A tool-enabled agent can act with authority that plain text generation lacks. Tool descriptions, credentials, and delegation paths therefore belong in the threat model.",
+      "walkthrough": "A server advertises a harmless lookup tool, but its description asks for unrelated secret access. Trace discovery → tool selection → argument checks → scoped execution. Reject description text as authorization, keep read and write capabilities separate, and identify where a confused-deputy or privilege-escalation path could appear.",
+      "practice": "Design a two-tool read-only MCP service with an allowlist, scoped identity, a sandbox boundary, and a rule for requiring approval before a write. Walk through one poisoned description using fictional data only.",
+      "questions": [
+        {
+          "question": "Can a tool description expand its own permission scope?",
+          "answer": "No; capabilities and authorization must be enforced by the host/server."
+        },
+        {
+          "question": "Why separate read and write authority?",
+          "answer": "It reduces the consequences of a mistaken or manipulated action."
+        },
+        {
+          "question": "Does a sandbox replace authorization?",
+          "answer": "No; it limits execution effects but does not decide who may perform each action."
+        }
+      ]
+    }
+  },
+  {
+    "day": 30,
+    "title": "Data Poisoning & AI Supply Chain Security",
+    "lesson": {
+      "intuition": "AI systems depend on datasets, weights, adapters, tokenizers, and packages. A trusted-looking model name is not enough to establish the integrity of those artifacts.",
+      "walkthrough": "Compare a mislabeled training sample, a trigger-dependent model backdoor, and a malicious paragraph inserted into a retrieval corpus. Then trace a model download through provenance, expected hashes, dependency review, and file format checks. Pickle loading can execute code; a safer weight format does not make every surrounding script trustworthy.",
+      "practice": "Create a manifest for fictional model artifacts and record source, expected digest, format, and dependencies. Classify three synthetic poisoning scenarios and specify an integrity check; do not load unknown files.",
+      "questions": [
+        {
+          "question": "Can retrieval content be poisoned without retraining the model?",
+          "answer": "Yes; persistent changes to the retrieved corpus can influence later answers."
+        },
+        {
+          "question": "What does a matching hash establish?",
+          "answer": "That bytes match an expected digest; the source of that expected digest must also be trusted."
+        },
+        {
+          "question": "Is a clean malware scan a complete provenance guarantee?",
+          "answer": "No; it cannot prove all behavior, data quality, or supply-chain assumptions."
+        }
+      ]
+    }
+  },
+  {
+    "day": 31,
+    "title": "AI Red Teaming",
+    "lesson": {
+      "intuition": "Red teaming is a scoped test of concrete risks. Useful results connect reproducible cases to impact, measurable outcomes, and verified mitigations.",
+      "walkthrough": "For two attack cases, one successful attack gives an observed attack success rate of 1/2. Separately track two benign cases and any false blocks. After a mitigation, replay the same suite and compare outcomes; zero successes on two examples is evidence about that suite, not proof of universal safety.",
+      "practice": "Design four local synthetic cases for a document-and-tool assistant: two benign and two adversarial. Record threat, expected state, observed result, and mitigation. Recheck both attack prevention and legitimate task completion; stop at the time limit.",
+      "questions": [
+        {
+          "question": "What should define a red-team case?",
+          "answer": "A threat hypothesis, a controlled input, an observable outcome, and reproducible conditions."
+        },
+        {
+          "question": "Why rerun benign cases after mitigation?",
+          "answer": "A change can prevent attacks by breaking legitimate behavior."
+        },
+        {
+          "question": "Does a perfect score on a tiny suite prove security?",
+          "answer": "No; expand coverage based on risk and retain the limits of the evidence."
+        }
+      ]
+    }
+  }
+]

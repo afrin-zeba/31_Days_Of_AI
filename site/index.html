@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#213c31">
+  <meta name="description" content="A little curiosity, every day. Unwrap 31 AI topics this December, with bite-sized explanations and thoughtfully chosen learning resources.">
+  <title>31 Days of AI — An advent of curiosity</title>
+  <link rel="icon" href="assets/tree.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#calendar">Skip to the calendar</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="background-doodles" aria-hidden="true">
+    <div class="scene-decor scene-pine" data-parallax="0.06"><svg><use href="assets/decor.svg#pine"/></svg></div>
+    <div class="scene-decor scene-star" data-parallax="-0.04">✧</div>
+    <div class="scene-decor scene-wreath" data-parallax="-0.025"><svg><use href="assets/decor.svg#wreath"/></svg></div>
+    <div class="scene-decor scene-gingerbread" data-parallax="0.025"><svg><use href="assets/decor.svg#gingerbread"/></svg></div>
+    <div class="scene-decor scene-bells" data-parallax="-0.035"><svg><use href="assets/decor.svg#bells"/></svg></div>
+    <div class="scene-decor scene-bauble" data-parallax="0.015"><svg><use href="assets/decor.svg#bauble"/></svg></div>
+    <div class="scene-decor scene-candy" data-parallax="-0.02"><svg><use href="assets/decor.svg#candy-cane"/></svg></div>
+    <div class="scene-decor scene-gift" data-parallax="0.03"><svg><use href="assets/decor.svg#gift"/></svg></div>
+  </div>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="31 Days of AI home"><svg aria-hidden="true"><use href="assets/decor.svg#star"/></svg> The Curiosity Calendar</a>
+    <div class="header-controls"><span class="header-edition">DECEMBER EDITION · 2026</span><button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play Christmas music"><span aria-hidden="true">♫</span><span id="music-label">Music off</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow"><span></span> AN ADVENT OF CURIOSITY <span></span></p>
+      <h1 id="page-title">31 days of <em>AI.</em></h1>
+      <p class="hero-copy">A new AI topic to unwrap every day of December.</p>
+      <svg class="hero-sparkle" aria-hidden="true"><use href="assets/decor.svg#star"/></svg>
+    </section>
+    <section class="calendar-wrap" id="calendar" aria-labelledby="calendar-title">
+      <div class="paper">
+        <div class="clip" aria-hidden="true"><span></span></div>
+        <div class="paper-heading">
+          <div><p class="paper-kicker">31 AI TOPICS · 45–60 MINUTES A DAY</p><h2 id="calendar-title">December <span>2026</span></h2></div>
+          <div class="postmark" aria-hidden="true"><span>A DAILY DOSE OF</span><b>curiosity</b><span>01 — 31 DEC</span></div>
+        </div>
+        <div class="calendar-meta"><p id="calendar-status" class="sr-only" role="status" aria-live="polite">Preparing your December…</p><span id="access-note">REVIEW PREVIEW · ALL 31 DAYS OPEN</span></div>
+        <div class="weekday-row" aria-hidden="true"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+        <div class="calendar-grid" id="calendar-grid" aria-label="December learning days" aria-busy="true"></div>
+        <noscript><p class="load-error">Turn on JavaScript to open the calendar. Each day unlocks at midnight India time.</p></noscript>
+      </div>
+    </section>
+    <section class="closing-note" aria-label="About this calendar"><span aria-hidden="true">✧</span><p>Made for developers who never stop being curious.</p></section>
+  </main>
+  <footer class="site-footer"><span>31 DAYS OF AI</span><p>A little wiser by the new year.</p><span>WITH CURIOSITY & CARE</span></footer>
+  <dialog id="resource-dialog" aria-labelledby="resource-title">
+    <div class="dialog-top"><p class="eyebrow" id="resource-day"></p><button class="dialog-close" type="button" aria-label="Close learning resources" autofocus>×</button></div>
+    <h2 id="resource-title"></h2><p class="lesson-meta" id="lesson-meta"></p><div id="resource-summary"></div>
+    <p class="resource-label">YOUR SOURCES · OPEN IN A NEW TAB</p><ul id="resource-list"></ul>
+    <section class="knowledge-checks" aria-labelledby="knowledge-check-title"><h3 id="knowledge-check-title">Knowledge check</h3><p class="knowledge-hint">Try answering first, then open each question to check.</p><div id="knowledge-check-list"></div></section>
+  </dialog>
+</body>
+</html>

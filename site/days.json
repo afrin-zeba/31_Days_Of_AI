@@ -1,0 +1,1552 @@
+[
+  {
+    "day": 1,
+    "title": "Tokenization",
+    "phase": "Core AI foundations",
+    "minutes": 55,
+    "scope": "BPE, vocabulary, special tokens and token IDs. Manually simulate a tokenizer.",
+    "summary": [
+      "See how text becomes token IDs through byte-pair merges.",
+      "Trace a tiny tokenizer before thinking at LLM scale."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "Byte Pair Encoding Tokenization",
+        "publisher": "Hugging Face",
+        "url": "https://www.youtube.com/watch?v=HEikzVL-lZU",
+        "focus": "Watch how BPE is trained on text and then used to tokenize it."
+      },
+      {
+        "format": "Article",
+        "title": "Tokenization in Transformers v5: Simpler, Clearer, and More Modular",
+        "publisher": "Hugging Face",
+        "url": "https://huggingface.co/blog/tokenizers",
+        "focus": "Read “What is tokenization?” and “Tokenization algorithms”."
+      }
+    ],
+    "intro": [
+      "Tokenization turns text into the token IDs an LLM processes.",
+      "Tokens may be words, fragments, punctuation, or byte-level pieces.",
+      "Algorithms such as BPE build a vocabulary by merging common pairs.",
+      "Special tokens mark boundaries or roles in a model’s input.",
+      "These choices affect context length, cost, and text handling.",
+      "We learn this first because every later model step starts here.",
+      "The goal is to trace text to IDs and back with a tiny example."
+    ],
+    "questions": [
+      {
+        "question": "Is one token always one word?",
+        "answer": "No; tokens may be words, subwords, punctuation, or byte-derived pieces."
+      },
+      {
+        "question": "What must a reversible tokenizer preserve?",
+        "answer": "Enough information to reconstruct the original input exactly."
+      },
+      {
+        "question": "Why can two tokenizers produce different counts?",
+        "answer": "Their vocabularies, merge rules, and preprocessing differ."
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "title": "Embeddings & Vector Mathematics",
+    "phase": "Core AI foundations",
+    "minutes": 60,
+    "scope": "Vector dimensions, dot products, cosine similarity and semantic relationships using simple numbers.",
+    "summary": [
+      "Represent meaning as vectors and compare their directions.",
+      "Work through dot products and cosine similarity with tiny numbers."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What is a Vector Database?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=t9IDoenf-lo",
+        "focus": "Watch the explanations of vectors and vector embeddings."
+      },
+      {
+        "format": "Article",
+        "title": "What is vector embedding?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/vector-embedding",
+        "focus": "Read “What is vector embedding?” and “How to compare vector embeddings”."
+      }
+    ],
+    "intro": [
+      "Embeddings represent items as lists of learned numerical coordinates.",
+      "Their geometry can capture useful relationships between concepts.",
+      "Dot products compare vectors using both direction and magnitude.",
+      "Cosine similarity compares direction after accounting for length.",
+      "These operations underpin semantic search and attention mechanisms.",
+      "We learn them to understand what similarity scores actually mean.",
+      "Small vectors make the mathematics visible before we scale up."
+    ],
+    "questions": [
+      {
+        "question": "What is a vector dimension?",
+        "answer": "One coordinate in a fixed representation space."
+      },
+      {
+        "question": "How does cosine differ from a dot product?",
+        "answer": "Cosine divides by both vector norms, removing magnitude."
+      },
+      {
+        "question": "Does cosine 1 prove two claims are equivalent?",
+        "answer": "No; it only indicates matching direction in that embedding space."
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "title": "Neural Networks & Learning",
+    "phase": "Core AI foundations",
+    "minutes": 60,
+    "scope": "Loss functions, gradient descent, backpropagation and learning rates. Manually calculate a weight update.",
+    "summary": [
+      "Connect loss, gradients, and weight updates in a neural network.",
+      "Calculate one learning step before relying on a training library."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "But what is a neural network? | Deep learning chapter 1",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "focus": "Watch the visual introduction to neural networks."
+      },
+      {
+        "format": "Article",
+        "title": "Backpropagation, intuitively",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.3blue1brown.com/lessons/backpropagation/",
+        "focus": "Read “Quick Recap” and “What is Backpropagation?”."
+      }
+    ],
+    "intro": [
+      "A neural network transforms inputs using layers of learned weights.",
+      "A loss function measures how its predictions differ from targets.",
+      "Backpropagation calculates how each weight contributes to that loss.",
+      "An optimizer uses those gradients to update the weights.",
+      "The learning rate controls how large each update can be.",
+      "We learn this to reason about training rather than treat it as magic.",
+      "One hand-calculated update connects the equations to real code."
+    ],
+    "questions": [
+      {
+        "question": "What does a gradient measure?",
+        "answer": "How the loss locally changes as a parameter changes."
+      },
+      {
+        "question": "Does backpropagation itself update the weights?",
+        "answer": "No; it computes gradients, which the optimizer uses."
+      },
+      {
+        "question": "Why can a lower training loss still be misleading?",
+        "answer": "The model may overfit or optimize a loss that misses the real task."
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "title": "Transformer Architecture",
+    "phase": "Core AI foundations",
+    "minutes": 60,
+    "scope": "Attention, feed-forward networks, positional encoding, residual connections and normalization. Follow a token through the model.",
+    "summary": [
+      "Follow a token through attention and a transformer block.",
+      "Connect positional information, residuals, and normalization to the data flow."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+        "focus": "Watch the step-by-step explanation of attention."
+      },
+      {
+        "format": "Article",
+        "title": "The Illustrated Transformer",
+        "publisher": "Jay Alammar",
+        "url": "https://jalammar.github.io/illustrated-transformer/",
+        "focus": "Read “A High-Level Look” and “Self-Attention at a High Level”."
+      }
+    ],
+    "intro": [
+      "Transformers build contextual representations of sequences of tokens.",
+      "Attention lets a token draw information from other visible positions.",
+      "Feed-forward layers then transform each position’s representation.",
+      "Positional information helps the model distinguish sequence order.",
+      "Residual paths and normalization support stable information flow.",
+      "We learn this because it is the backbone of many modern LLMs.",
+      "Tracing one token makes the larger architecture easier to understand."
+    ],
+    "questions": [
+      {
+        "question": "What do keys and queries determine?",
+        "answer": "The attention scores used to weight values."
+      },
+      {
+        "question": "Why is a causal mask needed?",
+        "answer": "It prevents a position from using future tokens during autoregressive modeling."
+      },
+      {
+        "question": "Is attention the entire transformer?",
+        "answer": "No; feed-forward layers, residual paths, normalization, and positional information also matter."
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "title": "LLM Sampling",
+    "phase": "Core AI foundations",
+    "minutes": 50,
+    "scope": "Logits, softmax, temperature, top-k and top-p. Calculate token probabilities and understand generation decisions.",
+    "summary": [
+      "Turn logits into sampling probabilities and generation choices.",
+      "Compare temperature, top-k, and top-p on a tiny distribution."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "AI control: Temperature, Top K, and Top P (2-minute AI with Google)",
+        "publisher": "Google Cloud",
+        "url": "https://www.youtube.com/watch?v=xe1CXWdu3U8",
+        "focus": "Watch how temperature, top K, and top P affect model output."
+      },
+      {
+        "format": "Article",
+        "title": "How to generate text: using different decoding methods for language generation with Transformers",
+        "publisher": "Hugging Face",
+        "url": "https://huggingface.co/blog/how-to-generate",
+        "focus": "Read “Sampling”, “Top-K Sampling”, “Top-p (nucleus) sampling”."
+      }
+    ],
+    "intro": [
+      "An LLM predicts scores for possible next tokens, called logits.",
+      "Softmax turns those scores into a probability distribution.",
+      "Sampling chooses a token from that distribution during generation.",
+      "Temperature changes how concentrated the probabilities become.",
+      "Top-k and top-p restrict which candidates remain eligible.",
+      "We learn these controls to reason about variety and repeatability.",
+      "They shape generation behavior without guaranteeing factual accuracy."
+    ],
+    "questions": [
+      {
+        "question": "Are logits already probabilities?",
+        "answer": "No; softmax converts scores into a normalized distribution."
+      },
+      {
+        "question": "Does lower temperature make an answer more truthful?",
+        "answer": "No; it changes sampling concentration, not factual correctness."
+      },
+      {
+        "question": "How does top-p differ from top-k?",
+        "answer": "Top-p keeps enough probability mass; top-k keeps a fixed number of candidates."
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "title": "GPU Architecture for AI",
+    "phase": "Core AI foundations",
+    "minutes": 60,
+    "scope": "CUDA, tensor cores, parallel computation, VRAM and memory bandwidth. Understand why GPUs are suited to AI workloads.",
+    "summary": [
+      "Understand GPU parallelism, Tensor Cores, and memory limits.",
+      "Estimate storage and bandwidth before choosing AI hardware."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "How do Graphics Cards Work? Exploring GPU Architecture",
+        "publisher": "Branch Education",
+        "url": "https://www.youtube.com/watch?v=h9Z4oGN89MU",
+        "focus": "Watch the GPU architecture walkthrough, including “CUDA Core Design” at 08:48 and “Tensor Cores” at 26:50."
+      },
+      {
+        "format": "Article",
+        "title": "What is a graphics processing unit (GPU)?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/gpu",
+        "focus": "Read “How does a GPU work?” and “Modern GPU use cases”."
+      }
+    ],
+    "intro": [
+      "GPUs perform many operations in parallel across large collections of data.",
+      "That structure suits the matrix calculations used in AI models.",
+      "CUDA provides a programming model for organizing parallel GPU work.",
+      "Tensor Cores accelerate supported matrix operations.",
+      "VRAM capacity and memory bandwidth can limit useful performance.",
+      "We learn this to make realistic model and hardware decisions.",
+      "Simple storage estimates help distinguish compute from memory limits."
+    ],
+    "questions": [
+      {
+        "question": "Why can a fast GPU still be memory-bound?",
+        "answer": "Data movement can take longer than the arithmetic it feeds."
+      },
+      {
+        "question": "Is weight storage the entire VRAM requirement?",
+        "answer": "No; activations, caches, temporary buffers, and training state also consume memory."
+      },
+      {
+        "question": "Does CUDA run only one operation at a time?",
+        "answer": "No; its execution model exposes many parallel threads organized into blocks."
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "title": "LLM Fine-Tuning & SFT",
+    "phase": "Model training, optimization & inference",
+    "minutes": 60,
+    "scope": "Training data formats, next-token prediction loss, loss masking, epochs and how fine-tuning modifies weights.",
+    "summary": [
+      "See how supervised fine-tuning changes model weights.",
+      "Trace training examples, shifted labels, and loss masking."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "Is Fine-Tuning Still Needed? LLMs, RAG, & LoRA",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=-W2JdSl1v48",
+        "focus": "Watch the discussion of fine-tuning, RAG, and LoRA."
+      },
+      {
+        "format": "Article",
+        "title": "What is fine-tuning?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/fine-tuning",
+        "focus": "Read “Fine-tuning vs. training” and “How does fine-tuning work?”."
+      }
+    ],
+    "intro": [
+      "Supervised fine-tuning adapts a model using examples of desired behavior.",
+      "Training compares predicted tokens with the example’s target tokens.",
+      "The resulting loss produces gradients that change model weights.",
+      "Loss masking controls which parts of an example receive supervision.",
+      "Data formatting and repeated epochs affect the learning signal.",
+      "We learn this to understand what fine-tuning can and cannot change.",
+      "Tracing a tiny example reveals the mechanics without a training run."
+    ],
+    "questions": [
+      {
+        "question": "Does SFT modify the base model’s parameters?",
+        "answer": "Yes in full fine-tuning; adapter-based methods restrict which parameters train."
+      },
+      {
+        "question": "Why mask prompt and padding tokens?",
+        "answer": "To avoid optimizing positions outside the intended supervised targets."
+      },
+      {
+        "question": "What is an epoch?",
+        "answer": "One pass over the training dataset, subject to the training pipeline’s sampling rules."
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "title": "LoRA, QLoRA & PEFT",
+    "phase": "Model training, optimization & inference",
+    "minutes": 60,
+    "scope": "Low-rank matrix decomposition, adapter training, rank selection and weight merging using small matrices.",
+    "summary": [
+      "Learn low-rank updates before adapter-library configuration.",
+      "Compare LoRA, QLoRA, and the cost of merging weights."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "LoRA & QLoRA Fine-tuning Explained In-Depth",
+        "publisher": "Mark Hennings",
+        "url": "https://www.youtube.com/watch?v=t1caDsMzWBk",
+        "focus": "Watch “LoRA Explanation” at 2:19 and “QLoRA and Rank Continued” at 8:04."
+      },
+      {
+        "format": "Article",
+        "title": "LoRA vs. QLoRA",
+        "publisher": "Red Hat",
+        "url": "https://www.redhat.com/en/topics/ai/lora-vs-qlora",
+        "focus": "Read “How does LoRA work?” and “How does QLoRA work?”."
+      }
+    ],
+    "intro": [
+      "LoRA adapts a model by learning a compact update to its weights.",
+      "Two smaller matrices represent that update at a chosen rank.",
+      "The base weights can remain frozen while the adapters are trained.",
+      "QLoRA also stores the frozen base in a quantized representation.",
+      "These approaches can reduce the resources needed for adaptation.",
+      "We learn them to compare efficiency, capacity, and deployment trade-offs.",
+      "Small matrix products make adapter training and merging concrete."
+    ],
+    "questions": [
+      {
+        "question": "Which LoRA parameters receive gradients?",
+        "answer": "The adapter factors; the frozen base weights do not."
+      },
+      {
+        "question": "Is QLoRA just a smaller rank?",
+        "answer": "No; it combines low-rank adaptation with quantized base-weight storage."
+      },
+      {
+        "question": "What does merging do?",
+        "answer": "It incorporates a suitably scaled adapter update into compatible base weights."
+      }
+    ]
+  },
+  {
+    "day": 9,
+    "title": "RLHF & DPO",
+    "phase": "Model training, optimization & inference",
+    "minutes": 60,
+    "scope": "Preference datasets, reward models and preference optimization. Work through a simplified DPO loss example.",
+    "summary": [
+      "Compare reward-model RLHF with direct preference optimization.",
+      "Work through chosen/rejected responses and a small DPO example."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "RLHF Explained",
+        "publisher": "Mark Hennings",
+        "url": "https://www.youtube.com/watch?v=nSrj1J6ODoM",
+        "focus": "Watch the overview of RLHF and Direct Preference Optimization (DPO)."
+      },
+      {
+        "format": "Article",
+        "title": "Simplifying Alignment: From RLHF to Direct Preference Optimization (DPO)",
+        "publisher": "Hugging Face",
+        "url": "https://huggingface.co/blog/ariG23498/rlhf-to-dpo",
+        "focus": "Read “Reinforcement Learning with Human Feedback (RLHF)” and “From RLHF to Direct Preference Optimization (DPO)”."
+      }
+    ],
+    "intro": [
+      "Preference learning teaches a model which responses people favor.",
+      "RLHF commonly uses a learned reward model to guide policy updates.",
+      "DPO instead optimizes directly from chosen and rejected responses.",
+      "A reference model helps anchor changes in the DPO objective.",
+      "Both approaches depend on the quality of the preference signal.",
+      "We learn them to understand alignment beyond supervised examples.",
+      "A small preference pair shows how the optimization signal is formed."
+    ],
+    "questions": [
+      {
+        "question": "Does standard DPO require training a separate reward model?",
+        "answer": "No; it optimizes a preference objective directly."
+      },
+      {
+        "question": "Why use a reference model?",
+        "answer": "It anchors the relative policy change in the objective."
+      },
+      {
+        "question": "Can preference optimization guarantee truthfulness?",
+        "answer": "No; its result depends on data quality, objective choice, and evaluation."
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "title": "GRPO & RLVR",
+    "phase": "Model training, optimization & inference",
+    "minutes": 60,
+    "scope": "Group-relative rewards, advantage estimation and verifiable feedback. Calculate relative advantages for generated answers.",
+    "summary": [
+      "Connect grouped rewards to GRPO advantage estimates.",
+      "See when verifiable feedback helps and where it can fail."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "Build A Reasoning Model From Scratch 6: Reinforcement Learning 1 (Implementing GRPO for RLVR)",
+        "publisher": "Sebastian Raschka",
+        "url": "https://www.youtube.com/watch?v=237Hf7Q3lgg&t=1118s",
+        "focus": "Watch 18:38–35:04: “RLHF and RLVR”, “GRPO vs. PPO”, and “GRPO explained with a cooking analogy”."
+      },
+      {
+        "format": "Article",
+        "title": "Group Relative Policy Optimization (GRPO)",
+        "publisher": "Ultralytics",
+        "url": "https://www.ultralytics.com/glossary/group-relative-policy-optimization-grpo",
+        "focus": "Read “How GRPO Works” and “GRPO vs. PPO and Other Methods”."
+      }
+    ],
+    "intro": [
+      "GRPO compares rewards across several responses to the same prompt.",
+      "Group-relative advantages indicate which responses performed better.",
+      "RLVR uses feedback from checkable outcomes, such as tests or answers.",
+      "This can reduce reliance on subjective ratings for suitable tasks.",
+      "A weak verifier can still reward shortcuts or incorrect behavior.",
+      "We learn these ideas to understand modern reasoning-model training.",
+      "Tiny reward groups reveal both the mechanism and its limitations."
+    ],
+    "questions": [
+      {
+        "question": "What is grouped in GRPO?",
+        "answer": "Multiple sampled completions for a prompt are compared through their rewards."
+      },
+      {
+        "question": "What makes RLVR feedback verifiable?",
+        "answer": "A rule or checker can assess an outcome, such as a test or exact mathematical answer."
+      },
+      {
+        "question": "Does a passing verifier imply broad reasoning ability?",
+        "answer": "No; the checker may be narrow or exploitable."
+      }
+    ]
+  },
+  {
+    "day": 11,
+    "title": "Knowledge Distillation",
+    "phase": "Model training, optimization & inference",
+    "minutes": 50,
+    "scope": "Teacher-student architectures, soft targets and how smaller models learn from larger models. Compare probability distributions.",
+    "summary": [
+      "Learn why soft targets can teach more than a hard label.",
+      "Compare teacher and student probability distributions."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What Is Model Distillation? How Smaller AI Models Learn",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=4uvq8Cz3A7Y",
+        "focus": "Watch how a smaller student model learns from a larger teacher."
+      },
+      {
+        "format": "Article",
+        "title": "What is knowledge distillation?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/knowledge-distillation",
+        "focus": "Read “How does knowledge distillation work?” and “Soft targets”."
+      }
+    ],
+    "intro": [
+      "Knowledge distillation transfers useful behavior from a teacher model.",
+      "A smaller student learns from the teacher’s outputs or representations.",
+      "Soft probability targets retain information beyond one correct label.",
+      "Temperature can expose relationships among less likely alternatives.",
+      "The student may become cheaper to serve while losing some capability.",
+      "We learn this to evaluate practical model-compression choices.",
+      "Comparing small distributions makes the teaching signal easier to see."
+    ],
+    "questions": [
+      {
+        "question": "Why use a teacher rather than only hard labels?",
+        "answer": "Its distribution can expose useful relationships between alternatives."
+      },
+      {
+        "question": "Does higher temperature usually sharpen the distribution?",
+        "answer": "No; for fixed logits it generally makes it less concentrated."
+      },
+      {
+        "question": "What must be evaluated after distillation?",
+        "answer": "Student task quality, failure modes, and the intended latency/memory trade-off."
+      }
+    ]
+  },
+  {
+    "day": 12,
+    "title": "Model Quantization",
+    "phase": "Model training, optimization & inference",
+    "minutes": 55,
+    "scope": "FP32, FP16, BF16, INT8 and INT4. Quantize a small weight matrix and calculate memory savings.",
+    "summary": [
+      "Trade numerical precision for model memory and speed.",
+      "Quantize small weights and account for storage overhead."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What Is Quantization? How AI Models Get Smaller & Faster",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=mmns33BsBcY",
+        "focus": "Watch the explanation of lower precision and the memory tradeoffs."
+      },
+      {
+        "format": "Article",
+        "title": "FP8 vs FP16 vs BF16: Which Precision, Which GPU",
+        "publisher": "GPUPerHour",
+        "url": "https://gpuperhour.com/blog/fp8-vs-fp16-vs-bf16",
+        "focus": "Read “The formats in plain terms” and “Why BF16 replaced FP16 for training”."
+      }
+    ],
+    "intro": [
+      "Quantization represents model values using fewer numerical bits.",
+      "Formats such as INT8 and INT4 can reduce weight-storage requirements.",
+      "Scales and rounding map continuous values onto a limited set of levels.",
+      "The approximation introduces error and needs supporting computation.",
+      "Memory savings do not automatically translate into equal speedups.",
+      "We learn this to judge precision, quality, and serving trade-offs.",
+      "A small weight matrix makes storage costs and rounding errors tangible."
+    ],
+    "questions": [
+      {
+        "question": "Do FP16 and BF16 have the same numerical range?",
+        "answer": "No; they allocate exponent and precision bits differently."
+      },
+      {
+        "question": "Does INT4 guarantee an eightfold reduction in total GPU memory?",
+        "answer": "No; that ratio concerns raw weights versus FP32, excluding overhead and other tensors."
+      },
+      {
+        "question": "Why can quantization reduce quality?",
+        "answer": "Rounding and limited representable values distort learned computations."
+      }
+    ]
+  },
+  {
+    "day": 13,
+    "title": "Mixture of Experts (MoE)",
+    "phase": "Model training, optimization & inference",
+    "minutes": 55,
+    "scope": "Expert routing, gating networks and sparse activation. Calculate total versus active parameters.",
+    "summary": [
+      "Understand expert routing and sparse model computation.",
+      "Separate total parameters from the parameters active per token."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What is Mixture of Experts?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=sYDlVVyJYn4",
+        "focus": "Watch the introduction to mixture-of-experts models."
+      },
+      {
+        "format": "Article",
+        "title": "What is mixture of experts?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/mixture-of-experts",
+        "focus": "Read “How do mixture of experts models work?” and “Routing”."
+      }
+    ],
+    "intro": [
+      "A mixture-of-experts model contains several specialized subnetworks.",
+      "A router selects which experts process each incoming token.",
+      "Sparse activation avoids running every expert for every token.",
+      "This separates total model capacity from active computation.",
+      "Routing balance, communication, and weight storage still matter.",
+      "We learn this to interpret MoE performance and parameter counts.",
+      "A tiny routing example shows why total and active sizes differ."
+    ],
+    "questions": [
+      {
+        "question": "What does a gating network choose?",
+        "answer": "Which experts process a token, often with associated weights."
+      },
+      {
+        "question": "Are total and active parameter counts interchangeable?",
+        "answer": "No; one describes capacity/storage, the other per-token participation."
+      },
+      {
+        "question": "Why is balancing expert load useful?",
+        "answer": "It limits bottlenecks, dropped/rerouted work, and underused experts."
+      }
+    ]
+  },
+  {
+    "day": 14,
+    "title": "LLM Inference & KV Caching",
+    "phase": "Model training, optimization & inference",
+    "minutes": 60,
+    "scope": "Prefill, decoding, KV cache, batching and inference bottlenecks. Calculate cache memory requirements.",
+    "summary": [
+      "Trace prefill, decoding, and reuse of attention keys and values.",
+      "Estimate KV-cache memory and identify serving bottlenecks."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What Is LLM Inference? How AI Models Generate Responses",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=615-yWyS1n0",
+        "focus": "Watch the sections on prefill, decoding, batching, and KV cache."
+      },
+      {
+        "format": "Article",
+        "title": "What Is KV Cache?",
+        "publisher": "NVIDIA",
+        "url": "https://www.nvidia.com/en-us/glossary/kv-cache/",
+        "focus": "Read “How Does KV Cache Work?” and “The Cache Takes up Space”."
+      }
+    ],
+    "intro": [
+      "LLM inference processes a prompt and then generates tokens sequentially.",
+      "Prefill computes representations for the supplied prompt tokens.",
+      "Decoding extends the sequence one new token at a time.",
+      "A KV cache reuses earlier attention keys and values.",
+      "That reuse reduces repeated work while consuming growing memory.",
+      "We learn this to reason about latency, throughput, and batching.",
+      "A small cache calculation connects context length to serving costs."
+    ],
+    "questions": [
+      {
+        "question": "What does the KV cache store?",
+        "answer": "Previously computed keys and values, typically per attention layer."
+      },
+      {
+        "question": "Does caching remove all attention work for new tokens?",
+        "answer": "No; new queries still attend to the stored context."
+      },
+      {
+        "question": "Why distinguish latency from throughput?",
+        "answer": "A serving change can improve total work per second while making individual requests wait longer."
+      }
+    ]
+  },
+  {
+    "day": 15,
+    "title": "FastAPI for AI Applications",
+    "phase": "AI application engineering",
+    "minutes": 60,
+    "scope": "API endpoints, Pydantic, async execution, request validation and streaming. Build a minimal LLM endpoint.",
+    "summary": [
+      "Design a validated API boundary around AI inference.",
+      "Handle async work and streaming without blocking the server."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "Python FastAPI Tutorial (Part 1): Getting Started - Web App + REST API",
+        "publisher": "Corey Schafer",
+        "url": "https://www.youtube.com/watch?v=7AMjmCTumuo",
+        "focus": "Watch the first tutorial to build a basic FastAPI app and REST endpoint."
+      },
+      {
+        "format": "Article",
+        "title": "Building an LLM-powered FastAPI backend from scratch",
+        "publisher": "n4n AI",
+        "url": "https://n4n.ai/blog/building-an-llm-powered-fastapi-backend-from-scratch/",
+        "focus": "Read “Request and Response Models” and “Streaming Endpoint”."
+      }
+    ],
+    "intro": [
+      "FastAPI exposes Python application behavior through HTTP endpoints.",
+      "For AI services, it forms a boundary around prompts and model outputs.",
+      "Pydantic models validate the shape and constraints of incoming data.",
+      "Async execution helps handle I/O waits without blocking other requests.",
+      "Streaming can send generated output incrementally to the client.",
+      "We learn this to turn model access into a reliable application interface.",
+      "A minimal stub endpoint reveals the design without requiring a model."
+    ],
+    "questions": [
+      {
+        "question": "Does async make CPU/GPU compute nonblocking automatically?",
+        "answer": "No; blocking compute needs appropriate execution isolation or a serving backend."
+      },
+      {
+        "question": "Where should malformed requests be rejected?",
+        "answer": "At the API boundary, before expensive inference."
+      },
+      {
+        "question": "Can a server replace an HTTP status after streaming has begun?",
+        "answer": "Usually not; design stream-level completion/error handling."
+      }
+    ]
+  },
+  {
+    "day": 16,
+    "title": "Structured Outputs & Function Calling",
+    "phase": "AI application engineering",
+    "minutes": 50,
+    "scope": "JSON schemas, constrained decoding, tool selection and argument generation. Implement a validated tool call.",
+    "summary": [
+      "Distinguish schema-constrained outputs from executable tool calls.",
+      "Validate generated arguments before allowing a side effect."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What is Tool Calling? Connecting LLMs to Your Data",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=h8gMhXYAv1k",
+        "focus": "Watch the introduction to how LLMs use tools and APIs."
+      },
+      {
+        "format": "Article",
+        "title": "What Is Tool Calling?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/tool-calling",
+        "focus": "Read “Tool calling overview” and “How does tool calling work?”."
+      }
+    ],
+    "intro": [
+      "Structured outputs make generated data follow a defined schema.",
+      "Function calling lets a model propose a tool and its arguments.",
+      "The application validates and executes that proposal separately.",
+      "Constrained decoding can restrict output shape during generation.",
+      "Correct structure does not prove correct meaning or permission to act.",
+      "We learn this to connect models to software interfaces reliably.",
+      "A small validated tool call makes the control boundary explicit."
+    ],
+    "questions": [
+      {
+        "question": "Does valid JSON imply schema compliance?",
+        "answer": "No; required properties, types, and additional fields still need checking."
+      },
+      {
+        "question": "Does the model execute a tool merely by naming it?",
+        "answer": "No; the application decides whether and how execution happens."
+      },
+      {
+        "question": "Can schema constraints validate the truth of a claim?",
+        "answer": "No; semantic correctness requires separate checks."
+      }
+    ]
+  },
+  {
+    "day": 17,
+    "title": "RAG Internals & Vector Databases",
+    "phase": "AI application engineering",
+    "minutes": 60,
+    "scope": "Chunking, indexing, approximate nearest-neighbour search and HNSW. Trace how document retrieval actually works.",
+    "summary": [
+      "Follow document chunks from indexing to retrieved evidence.",
+      "Understand approximate vector search before choosing a database."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What is Retrieval-Augmented Generation (RAG)?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+        "focus": "Watch the introduction to the LLM/RAG framework."
+      },
+      {
+        "format": "Article",
+        "title": "Vector Databases for RAG",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/rag-vector-database",
+        "focus": "Read “What is RAG?” and “How RAG vector databases work”."
+      }
+    ],
+    "intro": [
+      "RAG retrieves external evidence before asking a model to answer.",
+      "Documents are split into chunks and indexed for later lookup.",
+      "Embeddings support similarity search over those chunks.",
+      "Indexes such as HNSW find useful candidates approximately.",
+      "Retrieved passages then become part of the model’s context.",
+      "We learn this to understand retrieval quality and evidence handling.",
+      "Tracing a few chunks reveals the pipeline beneath a vector database."
+    ],
+    "questions": [
+      {
+        "question": "Does RAG retrain the model?",
+        "answer": "Not by itself; it adds retrieved context to inference."
+      },
+      {
+        "question": "Does approximate search guarantee the exact top results?",
+        "answer": "No; recall depends on the index and search settings."
+      },
+      {
+        "question": "Why retain chunk provenance?",
+        "answer": "To cite, inspect, filter, and update the evidence used by the application."
+      }
+    ]
+  },
+  {
+    "day": 18,
+    "title": "Advanced Retrieval & Reranking",
+    "phase": "AI application engineering",
+    "minutes": 60,
+    "scope": "BM25, hybrid search, bi-encoders, cross-encoders and reciprocal rank fusion. Manually combine ranked results.",
+    "summary": [
+      "Combine lexical and semantic retrieval, then rerank candidates.",
+      "Work through reciprocal rank fusion with small ranked lists."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "Build your own Hybrid Search",
+        "publisher": "Abhishek Thakur",
+        "url": "https://www.youtube.com/watch?v=BXvCxG_H31M",
+        "focus": "Watch the walkthrough of BM25, vector embeddings, and reciprocal rank fusion."
+      },
+      {
+        "format": "Article",
+        "title": "Using Cross-Encoders as reranker in multistage vector search",
+        "publisher": "Weaviate",
+        "url": "https://weaviate.io/blog/cross-encoders-as-reranker",
+        "focus": "Read “Bi-Encoder models”, “Cross-Encoder models”, and “Combining Bi-Encoders and Cross-Encoders”."
+      }
+    ],
+    "intro": [
+      "Retrieval systems can combine keyword and semantic matching.",
+      "BM25 captures lexical signals while vectors capture learned similarity.",
+      "Hybrid search brings their candidate lists together.",
+      "Reciprocal rank fusion combines rankings without matching raw scores.",
+      "A cross-encoder can then rerank a smaller set more carefully.",
+      "We learn this to improve relevance while accounting for added cost.",
+      "Small ranked lists make the retrieval and reranking choices visible."
+    ],
+    "questions": [
+      {
+        "question": "Why combine BM25 with dense retrieval?",
+        "answer": "Lexical precision and semantic matching can complement each other."
+      },
+      {
+        "question": "Why not cross-encode every document?",
+        "answer": "Joint query/document scoring is usually too expensive at corpus scale."
+      },
+      {
+        "question": "What does RRF use instead of raw score scales?",
+        "answer": "Each document’s rank in the contributing result lists."
+      }
+    ]
+  },
+  {
+    "day": 19,
+    "title": "LLM Evals & Benchmarking",
+    "phase": "AI application engineering",
+    "minutes": 60,
+    "scope": "Golden datasets, evaluation metrics, LLM-as-a-judge, judge biases and regression testing. Design a small evaluation dataset.",
+    "summary": [
+      "Build a small evaluation set before trusting a model change.",
+      "Choose task metrics and check the biases of model-based judges."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "LLM-as-a-judge: evaluating LLMs with LLMs",
+        "publisher": "Evidently AI",
+        "url": "https://www.youtube.com/watch?v=Qj3u_kzfJVo",
+        "focus": "Watch the explanation of the LLM-as-a-judge evaluation method."
+      },
+      {
+        "format": "Article",
+        "title": "LLM-as-a-judge: a complete guide to using LLMs for evaluations",
+        "publisher": "Evidently AI",
+        "url": "https://www.evidentlyai.com/llm-guide/llm-as-a-judge",
+        "focus": "Read “What is LLM as a judge?” and “Types of LLM judges”."
+      }
+    ],
+    "intro": [
+      "LLM evaluation checks whether a system meets explicit expectations.",
+      "Golden datasets contain representative cases and expected behavior.",
+      "Metrics measure selected properties, rather than every kind of quality.",
+      "Model-based judges can help assess more open-ended responses.",
+      "Those judges also bring biases that need independent checks.",
+      "We learn this to compare changes and catch regressions with evidence.",
+      "A small test set is a practical starting point for reliable iteration."
+    ],
+    "questions": [
+      {
+        "question": "Why is a golden dataset useful?",
+        "answer": "It makes expected outcomes explicit and repeatable across changes."
+      },
+      {
+        "question": "Can a single average hide a regression?",
+        "answer": "Yes; important categories can worsen while the overall score improves."
+      },
+      {
+        "question": "Why audit an LLM judge?",
+        "answer": "Position, verbosity, preference, and other biases can distort its ratings."
+      }
+    ]
+  },
+  {
+    "day": 20,
+    "title": "Multimodal & Voice AI",
+    "phase": "AI application engineering",
+    "minutes": 60,
+    "scope": "Vision and audio encoders, modality alignment, speech-to-text pipelines and native speech-to-speech architectures.",
+    "summary": [
+      "Connect vision and audio inputs to language representations.",
+      "Compare cascaded voice pipelines with native audio dialogue."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What is Multimodal AI? How LLMs Process Text, Images, and More",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=J51oZYcNvP8",
+        "focus": "Watch how multimodal AI handles different types of input."
+      },
+      {
+        "format": "Article",
+        "title": "Introducing the Realtime API",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/introducing-the-realtime-api/",
+        "focus": "Read “How it works”."
+      }
+    ],
+    "intro": [
+      "Multimodal systems work with information beyond text alone.",
+      "Vision and audio encoders produce representations for other modalities.",
+      "Alignment connects those representations to a language backbone.",
+      "Voice systems may chain speech recognition, an LLM, and speech synthesis.",
+      "Native audio models can support a different streaming dialogue design.",
+      "We learn this to reason about information loss, latency, and interaction.",
+      "Comparing the architectures makes their engineering trade-offs clearer."
+    ],
+    "questions": [
+      {
+        "question": "Why is modality alignment needed?",
+        "answer": "Representations from different encoders need a compatible learned relationship."
+      },
+      {
+        "question": "What can a text-only speech transcript discard?",
+        "answer": "Prosody, timing, and other nonverbal audio information."
+      },
+      {
+        "question": "Does native audio guarantee low end-to-end latency?",
+        "answer": "No; model, transport, buffering, and application design still matter."
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "title": "Model Context Protocol (MCP)",
+    "phase": "Agentic AI & production systems",
+    "minutes": 55,
+    "scope": "Client-server architecture, transports, tools, resources and protocol messages. Trace a complete MCP tool call.",
+    "summary": [
+      "Understand MCP as a protocol between hosts, clients, and servers.",
+      "Trace discovery and one complete tool invocation."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What is MCP? Integrate AI Agents with Databases & APIs",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=eur8dUO9mvE",
+        "focus": "Watch the introduction to connecting agents to external systems with MCP."
+      },
+      {
+        "format": "Article",
+        "title": "What is Model Context Protocol (MCP)?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/model-context-protocol",
+        "focus": "Read “MCP establishes a standard” and “MCP architecture”."
+      }
+    ],
+    "intro": [
+      "MCP standardizes communication between AI hosts and external servers.",
+      "Clients connect a host to servers that expose useful capabilities.",
+      "Tools invoke behavior, while resources provide contextual data.",
+      "Protocol messages handle discovery, requests, and results.",
+      "Transports carry those messages between the participating components.",
+      "We learn this to understand integrations beyond SDK convenience layers.",
+      "One complete tool call makes the architecture and trust boundaries clear."
+    ],
+    "questions": [
+      {
+        "question": "Is the MCP host the same thing as every server?",
+        "answer": "No; the host manages clients that connect to separate servers."
+      },
+      {
+        "question": "What is the distinction between a tool and a resource?",
+        "answer": "A tool invokes behavior; a resource exposes contextual data."
+      },
+      {
+        "question": "Does discovering a tool authorize its execution?",
+        "answer": "No; the host/application still applies consent and permission rules."
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "title": "Agentic Design Patterns",
+    "phase": "Agentic AI & production systems",
+    "minutes": 55,
+    "scope": "ReAct, planner-executor, reflection, state machines and multi-agent systems. Agents versus deterministic workflows.",
+    "summary": [
+      "Compare agent loops with deterministic workflow patterns.",
+      "Choose ReAct, planning, or reflection only when the task needs it."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "AI agent design patterns",
+        "publisher": "Google Cloud Tech",
+        "url": "https://www.youtube.com/watch?v=GDm_uH6VxPY",
+        "focus": "Watch the overview of AI agent design patterns."
+      },
+      {
+        "format": "Article",
+        "title": "Building effective agents",
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "focus": "Read “What are agents?” and “Building blocks, workflows, and agents”."
+      }
+    ],
+    "intro": [
+      "Agentic patterns organize how models decide and act across steps.",
+      "ReAct alternates reasoning, actions, and observations.",
+      "Planner-executor designs separate a plan from carrying it out.",
+      "Reflection and multi-agent patterns add other feedback structures.",
+      "Deterministic workflows remain useful when the steps are predictable.",
+      "We learn these patterns to choose suitable control flow for a task.",
+      "Explicit state and stopping conditions keep the design understandable."
+    ],
+    "questions": [
+      {
+        "question": "When is a workflow preferable?",
+        "answer": "When the allowed steps and routing can be specified reliably in advance."
+      },
+      {
+        "question": "What prevents an agent loop from running indefinitely?",
+        "answer": "Explicit budgets, termination conditions, and failure handling in the application."
+      },
+      {
+        "question": "Does adding more agents guarantee better results?",
+        "answer": "No; coordination overhead and compounded failure can outweigh specialization."
+      }
+    ]
+  },
+  {
+    "day": 23,
+    "title": "Harness Engineering",
+    "phase": "Agentic AI & production systems",
+    "minutes": 55,
+    "scope": "Agent execution loops, tool orchestration, skills, permissions, state management and failure recovery.",
+    "summary": [
+      "Learn the runtime engineering around an agent’s model calls.",
+      "Handle tools, skills, permissions, state, and recoverable failures."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "AI Agent Harness Explained by an AI Engineer",
+        "publisher": "Aish Reganti",
+        "url": "https://www.youtube.com/watch?v=mv9kfF_kJd0",
+        "focus": "Watch “Core Components” at 2:56 and “Permissions and Approvals” at 11:34."
+      },
+      {
+        "format": "Article",
+        "title": "Agent Harness Engineering",
+        "publisher": "O’Reilly",
+        "url": "https://www.oreilly.com/radar/agent-harness-engineering/",
+        "focus": "Read “What is a harness, really?” and “Sandboxes and default tooling”."
+      }
+    ],
+    "intro": [
+      "An agent harness is the runtime surrounding a model’s decisions.",
+      "It assembles context, runs tools, and records observations.",
+      "It also manages permissions, reusable skills, and execution state.",
+      "Failures and retries need care when actions can change the world.",
+      "Durable progress helps an agent recover across interrupted sessions.",
+      "We learn this because reliable agents require more than good prompts.",
+      "A small execution loop exposes the responsibilities the harness owns."
+    ],
+    "questions": [
+      {
+        "question": "Is the model the entire agent runtime?",
+        "answer": "No; the harness manages execution, state, tools, and control boundaries."
+      },
+      {
+        "question": "Why can a blind retry be dangerous?",
+        "answer": "An operation may have succeeded before the timeout and could be duplicated."
+      },
+      {
+        "question": "What should survive a process restart?",
+        "answer": "Enough verified progress and state to resume or reconcile actions safely."
+      }
+    ]
+  },
+  {
+    "day": 24,
+    "title": "Context Engineering & Agent Memory",
+    "phase": "Agentic AI & production systems",
+    "minutes": 60,
+    "scope": "Context assembly, compaction, prompt caching, episodic and semantic memory. Design a context management strategy.",
+    "summary": [
+      "Assemble useful context instead of continually extending prompts.",
+      "Distinguish compaction, caching, and durable agent memory."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What Is Context Engineering? Why It Matters for AI Agents",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=Qx0fCqpkBus",
+        "focus": "Watch how context engineering supports AI agents."
+      },
+      {
+        "format": "Article",
+        "title": "Effective context engineering for AI agents",
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "focus": "Read “Context engineering vs. prompt engineering” and “Compaction”."
+      }
+    ],
+    "intro": [
+      "Context engineering selects the information a model sees at each step.",
+      "Instructions, tool definitions, evidence, and history share a limited budget.",
+      "Compaction summarizes earlier material to make room for new context.",
+      "Memory stores useful information outside the current context window.",
+      "Prompt caching reuses matching computation rather than storing memories.",
+      "We learn these distinctions to make longer agent tasks more reliable.",
+      "A small token budget shows what to keep, summarize, or retrieve."
+    ],
+    "questions": [
+      {
+        "question": "Is prompt caching the same as remembering a user fact?",
+        "answer": "No; caching reuses computation for matching prompt prefixes."
+      },
+      {
+        "question": "What can compaction lose?",
+        "answer": "Details, constraints, provenance, or unresolved questions if the summary is poor."
+      },
+      {
+        "question": "Why retrieve memory selectively?",
+        "answer": "Irrelevant or stale records consume budget and can mislead the model."
+      }
+    ]
+  },
+  {
+    "day": 25,
+    "title": "Agentic Evals",
+    "phase": "Agentic AI & production systems",
+    "minutes": 55,
+    "scope": "Trajectory evaluation, tool-call correctness, task completion, state verification and agent reliability.",
+    "summary": [
+      "Evaluate an agent’s actions and final environment state.",
+      "Test tool correctness and reliability across repeated attempts."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "Traces and Evals Explained: The Building Blocks of AI and Agent Testing | Ep. 2",
+        "publisher": "Arize AI",
+        "url": "https://www.youtube.com/watch?v=wprhkCha8A0",
+        "focus": "Watch how traces and evals help test AI agents."
+      },
+      {
+        "format": "Article",
+        "title": "Mastering Agentic Techniques: AI Agent Evaluation",
+        "publisher": "NVIDIA",
+        "url": "https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-evaluation/",
+        "focus": "Read “How to evaluate an AI agent” and “Tip #2: Evaluate full trajectories, not just final answers”."
+      }
+    ],
+    "intro": [
+      "Agent evaluations assess both actions and their resulting outcomes.",
+      "A final message can sound correct even when the task has failed.",
+      "Trajectory checks inspect tool selection, arguments, and constraints.",
+      "State verification checks what actually changed in the environment.",
+      "Repeated trials reveal reliability that one successful run can hide.",
+      "We learn this to measure agents using observable evidence.",
+      "A small task suite can allow different valid paths to the same goal."
+    ],
+    "questions": [
+      {
+        "question": "Can a correct-looking final answer prove task completion?",
+        "answer": "No; verify the resulting state and relevant execution evidence."
+      },
+      {
+        "question": "Must every passing agent follow the same exact tool sequence?",
+        "answer": "No; grade required constraints and outcomes while allowing valid alternatives."
+      },
+      {
+        "question": "Why repeat an evaluation task?",
+        "answer": "Agent behavior can vary between runs, so one pass can overstate reliability."
+      }
+    ]
+  },
+  {
+    "day": 26,
+    "title": "AI Observability & LLMOps",
+    "phase": "Agentic AI & production systems",
+    "minutes": 50,
+    "scope": "Traces, spans, latency, token consumption, versioning and production monitoring. Analyse an agent execution trace.",
+    "summary": [
+      "Use traces and spans to understand production AI behavior.",
+      "Relate latency, tokens, and versioned changes to observed failures."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "Observability and Evals for AI Agents: A Simple Breakdown",
+        "publisher": "LangChain",
+        "url": "https://www.youtube.com/watch?v=FDVdLrloFOw",
+        "focus": "Watch how agent observability and traces support evaluation."
+      },
+      {
+        "format": "Article",
+        "title": "AI Agent Observability, Tracing & Evaluation with Langfuse",
+        "publisher": "Langfuse",
+        "url": "https://langfuse.com/blog/2024-07-ai-agent-observability-with-langfuse",
+        "focus": "Read “What is AI agent observability?” and “Structured tracing with observation types”."
+      }
+    ],
+    "intro": [
+      "AI observability explains how an application behaves in production.",
+      "Traces connect a request to model calls, retrieval, and tool execution.",
+      "Spans describe the timing and status of individual operations.",
+      "Token counts and latency help reveal resource use and bottlenecks.",
+      "Version metadata connects behavior changes to concrete releases.",
+      "We learn this to investigate failures that offline tests may miss.",
+      "A small trace turns an opaque interaction into inspectable evidence."
+    ],
+    "questions": [
+      {
+        "question": "How does a span relate to a trace?",
+        "answer": "A span is one timed operation inside a trace’s connected request history."
+      },
+      {
+        "question": "Why record prompt/model versions?",
+        "answer": "They help associate regressions with concrete application changes."
+      },
+      {
+        "question": "Should raw prompts always be logged?",
+        "answer": "No; content capture needs deliberate privacy, access, and retention choices."
+      }
+    ]
+  },
+  {
+    "day": 27,
+    "title": "Prompt Injection & Jailbreaking",
+    "phase": "AI security",
+    "minutes": 55,
+    "scope": "Direct and indirect injection, instruction hierarchy, trust boundaries and defensive limitations.",
+    "summary": [
+      "Recognize direct and indirect attempts to redirect an AI system.",
+      "Locate trust boundaries and understand defensive limitations."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What Is a Prompt Injection Attack?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=jrHRe9lSqqA",
+        "focus": "Watch the introduction to prompt injection attacks."
+      },
+      {
+        "format": "Article",
+        "title": "What Is a Prompt Injection Attack?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/prompt-injection",
+        "focus": "Read “How prompt injection attacks work” and “Types of prompt injections”."
+      }
+    ],
+    "intro": [
+      "Prompt injection attempts to redirect a model away from its intended task.",
+      "Direct attacks arrive in a request; indirect ones hide in outside content.",
+      "Jailbreaking attempts to bypass a model’s behavioral constraints.",
+      "Problems arise when lower-trust text is treated as authoritative.",
+      "Application permissions must limit what manipulated outputs can trigger.",
+      "We learn this to recognize trust boundaries and defensive limitations.",
+      "Controlled examples help separate malicious instructions from ordinary data."
+    ],
+    "questions": [
+      {
+        "question": "Where can indirect prompt injection enter?",
+        "answer": "Through lower-trust external content such as retrieved documents or tool outputs."
+      },
+      {
+        "question": "Is another system-prompt warning a complete defense?",
+        "answer": "No; enforce boundaries and reduce tool authority outside the model too."
+      },
+      {
+        "question": "Why test benign cases alongside attacks?",
+        "answer": "A defense that blocks legitimate work can be unusable even if some attacks fail."
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "title": "AI Guardrails",
+    "phase": "AI security",
+    "minutes": 55,
+    "scope": "Input/output validation, semantic filtering, PII detection and layered safety controls. Design a guardrail pipeline.",
+    "summary": [
+      "Layer validation, semantic checks, and PII handling around AI.",
+      "Measure both bypasses and unnecessary blocking."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What Are AI Guardrails? How to Secure AI Models, Apps & Agents | AI",
+        "publisher": "F5, Inc.",
+        "url": "https://www.youtube.com/watch?v=fvXD8tjy7iE",
+        "focus": "Watch the overview of guardrails for AI models, apps, and agents."
+      },
+      {
+        "format": "Article",
+        "title": "What are AI guardrails?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/ai-guardrails",
+        "focus": "Read “AI guardrails, defined” and “Types of AI guardrails”."
+      }
+    ],
+    "intro": [
+      "Guardrails check specific risks around an AI application’s behavior.",
+      "Input checks can validate requests and inspect sensitive content.",
+      "Retrieval and tool checks protect other points in the execution flow.",
+      "Output checks can enforce structure or flag unwanted responses.",
+      "Semantic filters and PII detection can still miss or misclassify cases.",
+      "We learn this to design layered controls with measurable limitations.",
+      "Testing benign and risky inputs exposes both bypasses and false blocks."
+    ],
+    "questions": [
+      {
+        "question": "Is PII detection the same as schema validation?",
+        "answer": "No; they inspect different properties of the request or response."
+      },
+      {
+        "question": "Why place checks at multiple stages?",
+        "answer": "Input, retrieval, execution, and output expose different risks."
+      },
+      {
+        "question": "Can passing all configured checks prove a response is safe?",
+        "answer": "No; checks have limited coverage and can fail."
+      }
+    ]
+  },
+  {
+    "day": 29,
+    "title": "Agentic AI & MCP Security",
+    "phase": "AI security",
+    "minutes": 60,
+    "scope": "Tool poisoning, excessive agency, privilege escalation, sandboxing, least-privilege access and human approval.",
+    "summary": [
+      "Threat-model agents and MCP tools as privileged integrations.",
+      "Apply least privilege, sandboxing, and targeted approval boundaries."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "MCP Security Risks Explained: The Hidden Dangers of Agentic AI",
+        "publisher": "Tenable",
+        "url": "https://www.youtube.com/watch?v=o684AZGuDMU",
+        "focus": "Watch the explanation of tool poisoning and indirect prompt injection."
+      },
+      {
+        "format": "Article",
+        "title": "MCP Tool Poisoning",
+        "publisher": "OWASP",
+        "url": "https://community.owasp.org/attacks/MCP_Tool_Poisoning",
+        "focus": "Read “Description” and “Prevention”."
+      }
+    ],
+    "intro": [
+      "Tool-enabled agents can act with privileges beyond generating text.",
+      "MCP integrations add servers, descriptions, credentials, and execution paths.",
+      "Tool poisoning can manipulate the information used to choose actions.",
+      "Excessive authority increases the impact of a mistaken or hostile call.",
+      "Least privilege, sandboxing, and approvals address different boundaries.",
+      "We learn this to secure the complete agent integration rather than one prompt.",
+      "A small tool service makes its identities and allowed actions explicit."
+    ],
+    "questions": [
+      {
+        "question": "Can a tool description expand its own permission scope?",
+        "answer": "No; capabilities and authorization must be enforced by the host/server."
+      },
+      {
+        "question": "Why separate read and write authority?",
+        "answer": "It reduces the consequences of a mistaken or manipulated action."
+      },
+      {
+        "question": "Does a sandbox replace authorization?",
+        "answer": "No; it limits execution effects but does not decide who may perform each action."
+      }
+    ]
+  },
+  {
+    "day": 30,
+    "title": "Data Poisoning & AI Supply Chain Security",
+    "phase": "AI security",
+    "minutes": 50,
+    "scope": "Training-data poisoning, model backdoors, RAG poisoning, unsafe serialization and dependency verification.",
+    "summary": [
+      "Distinguish poisoned data, model backdoors, and unsafe artifacts.",
+      "Check provenance and serialization across the AI supply chain."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What Is Data Poisoning",
+        "publisher": "Bernard Marr",
+        "url": "https://www.youtube.com/watch?v=1QdhyQ2BVu0",
+        "focus": "Watch the introduction to data poisoning and training data integrity."
+      },
+      {
+        "format": "Article",
+        "title": "What Is Data Poisoning?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/data-poisoning",
+        "focus": "Read “Types of data poisoning attacks” and “Data poisoning vs. prompt injections”."
+      }
+    ],
+    "intro": [
+      "AI supply chains include data, weights, adapters, and software dependencies.",
+      "Poisoned training data can alter what a model learns.",
+      "Backdoors can hide unwanted behavior behind a specific trigger.",
+      "Poisoned retrieval content can influence answers without retraining.",
+      "Unsafe serialization can also execute code when an artifact is loaded.",
+      "We learn this to evaluate provenance and integrity across the pipeline.",
+      "Small artifact manifests make the required checks concrete."
+    ],
+    "questions": [
+      {
+        "question": "Can retrieval content be poisoned without retraining the model?",
+        "answer": "Yes; persistent changes to the retrieved corpus can influence later answers."
+      },
+      {
+        "question": "What does a matching hash establish?",
+        "answer": "That bytes match an expected digest; the source of that expected digest must also be trusted."
+      },
+      {
+        "question": "Is a clean malware scan a complete provenance guarantee?",
+        "answer": "No; it cannot prove all behavior, data quality, or supply-chain assumptions."
+      }
+    ]
+  },
+  {
+    "day": 31,
+    "title": "AI Red Teaming",
+    "phase": "AI security",
+    "minutes": 60,
+    "scope": "Threat modelling, adversarial testing, attack success rates and mitigation verification. Design a controlled security evaluation suite.",
+    "summary": [
+      "Combine the month’s concepts into a controlled security evaluation.",
+      "Measure attacks, legitimate behavior, and mitigation effectiveness."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "AI Model Penetration: Testing LLMs for Prompt Injection & Jailbreaks",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=xOQW_qMZdlc",
+        "focus": "Watch how penetration testing probes prompt injection and jailbreak risks."
+      },
+      {
+        "format": "Article",
+        "title": "Testing the limits of generative AI: How red teaming exposes vulnerabilities in AI models",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/insights/testing-the-limits-of-generative-ai-red-teaming-exposes-vulnerabilities-in-ai-models",
+        "focus": "Read “Prompt injection” and “Building trust in AI”."
+      }
+    ],
+    "intro": [
+      "AI red teaming tests concrete threats against a defined system.",
+      "Threat models identify valuable assets, entry points, and likely failures.",
+      "Adversarial cases probe those hypotheses under controlled conditions.",
+      "Attack success rates summarize outcomes for the cases actually tested.",
+      "Mitigations need retesting alongside legitimate task behavior.",
+      "We learn this to combine the month’s concepts into an evidence-based review.",
+      "A small reproducible suite is more informative than a vague safety claim."
+    ],
+    "questions": [
+      {
+        "question": "What should define a red-team case?",
+        "answer": "A threat hypothesis, a controlled input, an observable outcome, and reproducible conditions."
+      },
+      {
+        "question": "Why rerun benign cases after mitigation?",
+        "answer": "A change can prevent attacks by breaking legitimate behavior."
+      },
+      {
+        "question": "Does a perfect score on a tiny suite prove security?",
+        "answer": "No; expand coverage based on risk and retain the limits of the evidence."
+      }
+    ]
+  }
+]
