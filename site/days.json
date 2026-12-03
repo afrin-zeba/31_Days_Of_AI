@@ -1,6 +1,131 @@
 [
   {
     "day": 1,
+    "title": "Neural Networks & Learning",
+    "phase": "Core AI foundations",
+    "minutes": 60,
+    "scope": "Loss functions, gradient descent, backpropagation and learning rates. Manually calculate a weight update.",
+    "summary": [
+      "Connect loss, gradients, and weight updates in a neural network.",
+      "Calculate one learning step before relying on a training library."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "But what is a neural network? | Deep learning chapter 1",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "focus": "Part 1: Watch the visual introduction to neural networks."
+      },
+      {
+        "format": "Video",
+        "title": "Gradient descent, how neural networks learn | Deep Learning Chapter 2",
+        "publisher": "3Blue1Brown",
+        "url": "https://youtu.be/IHZwWFHWa-w?si=uMuTFWyX8iwkhXer",
+        "focus": "Part 2: See how gradient descent helps neural networks learn."
+      },
+      {
+        "format": "Article",
+        "title": "What is a neural network?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/neural-networks",
+        "focus": "Read “How do neural networks work?” and “Neural network training”."
+      }
+    ],
+    "intro": [
+      "A neural network transforms inputs using layers of learned weights.",
+      "A loss function measures how its predictions differ from targets.",
+      "Backpropagation calculates how each weight contributes to that loss.",
+      "An optimizer uses those gradients to update the weights.",
+      "The learning rate controls how large each update can be.",
+      "We learn this to reason about training rather than treat it as magic.",
+      "One hand-calculated update connects the equations to real code."
+    ],
+    "questions": [
+      {
+        "question": "What does a gradient measure?",
+        "answer": "How the loss locally changes as a parameter changes."
+      },
+      {
+        "question": "Does backpropagation itself update the weights?",
+        "answer": "No; it computes gradients, which the optimizer uses."
+      },
+      {
+        "question": "Why can a lower training loss still be misleading?",
+        "answer": "The model may overfit or optimize a loss that misses the real task."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Derivatives",
+        "title": "The essence of calculus",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM",
+        "focus": "Build intuition for derivatives before gradients and backpropagation."
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "title": "Transformer Architecture",
+    "phase": "Core AI foundations",
+    "minutes": 60,
+    "scope": "Attention, feed-forward networks, positional encoding, residual connections and normalization. Follow a token through the model.",
+    "summary": [
+      "Follow a token through attention and a transformer block.",
+      "Connect positional information, residuals, and normalization to the data flow."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+        "focus": "Watch the step-by-step explanation of attention."
+      },
+      {
+        "format": "Article",
+        "title": "The Illustrated Transformer",
+        "publisher": "Jay Alammar",
+        "url": "https://jalammar.github.io/illustrated-transformer/",
+        "focus": "Read “A High-Level Look” and “Self-Attention at a High Level”."
+      }
+    ],
+    "intro": [
+      "Transformers build contextual representations of sequences of tokens.",
+      "Attention lets a token draw information from other visible positions.",
+      "Feed-forward layers then transform each position’s representation.",
+      "Positional information helps the model distinguish sequence order.",
+      "Residual paths and normalization support stable information flow.",
+      "We learn this because it is the backbone of many modern LLMs.",
+      "Tracing one token makes the larger architecture easier to understand."
+    ],
+    "questions": [
+      {
+        "question": "What do keys and queries determine?",
+        "answer": "The attention scores used to weight values."
+      },
+      {
+        "question": "Why is a causal mask needed?",
+        "answer": "It prevents a position from using future tokens during autoregressive modeling."
+      },
+      {
+        "question": "Is attention the entire transformer?",
+        "answer": "No; feed-forward layers, residual paths, normalization, and positional information also matter."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Neural networks",
+        "title": "But what is a neural network? | Deep learning chapter 1",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "focus": "Review neurons, layers, and network weights."
+      }
+    ]
+  },
+  {
+    "day": 3,
     "title": "Tokenization",
     "phase": "Core AI foundations",
     "minutes": 55,
@@ -59,7 +184,7 @@
     ]
   },
   {
-    "day": 2,
+    "day": 4,
     "title": "Embeddings & Vector Mathematics",
     "phase": "Core AI foundations",
     "minutes": 60,
@@ -114,124 +239,6 @@
         "publisher": "3Blue1Brown",
         "url": "https://www.youtube.com/watch?v=fNk_zzaMoSs",
         "focus": "A visual introduction to vectors."
-      }
-    ]
-  },
-  {
-    "day": 3,
-    "title": "Neural Networks & Learning",
-    "phase": "Core AI foundations",
-    "minutes": 60,
-    "scope": "Loss functions, gradient descent, backpropagation and learning rates. Manually calculate a weight update.",
-    "summary": [
-      "Connect loss, gradients, and weight updates in a neural network.",
-      "Calculate one learning step before relying on a training library."
-    ],
-    "resources": [
-      {
-        "format": "Video",
-        "title": "But what is a neural network? | Deep learning chapter 1",
-        "publisher": "3Blue1Brown",
-        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
-        "focus": "Watch the visual introduction to neural networks."
-      },
-      {
-        "format": "Article",
-        "title": "Backpropagation, intuitively",
-        "publisher": "3Blue1Brown",
-        "url": "https://www.3blue1brown.com/lessons/backpropagation/",
-        "focus": "Read “Quick Recap” and “What is Backpropagation?”."
-      }
-    ],
-    "intro": [
-      "A neural network transforms inputs using layers of learned weights.",
-      "A loss function measures how its predictions differ from targets.",
-      "Backpropagation calculates how each weight contributes to that loss.",
-      "An optimizer uses those gradients to update the weights.",
-      "The learning rate controls how large each update can be.",
-      "We learn this to reason about training rather than treat it as magic.",
-      "One hand-calculated update connects the equations to real code."
-    ],
-    "questions": [
-      {
-        "question": "What does a gradient measure?",
-        "answer": "How the loss locally changes as a parameter changes."
-      },
-      {
-        "question": "Does backpropagation itself update the weights?",
-        "answer": "No; it computes gradients, which the optimizer uses."
-      },
-      {
-        "question": "Why can a lower training loss still be misleading?",
-        "answer": "The model may overfit or optimize a loss that misses the real task."
-      }
-    ],
-    "prerequisites": [
-      {
-        "concept": "Derivatives",
-        "title": "The essence of calculus",
-        "publisher": "3Blue1Brown",
-        "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM",
-        "focus": "Build intuition for derivatives before gradients and backpropagation."
-      }
-    ]
-  },
-  {
-    "day": 4,
-    "title": "Transformer Architecture",
-    "phase": "Core AI foundations",
-    "minutes": 60,
-    "scope": "Attention, feed-forward networks, positional encoding, residual connections and normalization. Follow a token through the model.",
-    "summary": [
-      "Follow a token through attention and a transformer block.",
-      "Connect positional information, residuals, and normalization to the data flow."
-    ],
-    "resources": [
-      {
-        "format": "Video",
-        "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
-        "publisher": "3Blue1Brown",
-        "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
-        "focus": "Watch the step-by-step explanation of attention."
-      },
-      {
-        "format": "Article",
-        "title": "The Illustrated Transformer",
-        "publisher": "Jay Alammar",
-        "url": "https://jalammar.github.io/illustrated-transformer/",
-        "focus": "Read “A High-Level Look” and “Self-Attention at a High Level”."
-      }
-    ],
-    "intro": [
-      "Transformers build contextual representations of sequences of tokens.",
-      "Attention lets a token draw information from other visible positions.",
-      "Feed-forward layers then transform each position’s representation.",
-      "Positional information helps the model distinguish sequence order.",
-      "Residual paths and normalization support stable information flow.",
-      "We learn this because it is the backbone of many modern LLMs.",
-      "Tracing one token makes the larger architecture easier to understand."
-    ],
-    "questions": [
-      {
-        "question": "What do keys and queries determine?",
-        "answer": "The attention scores used to weight values."
-      },
-      {
-        "question": "Why is a causal mask needed?",
-        "answer": "It prevents a position from using future tokens during autoregressive modeling."
-      },
-      {
-        "question": "Is attention the entire transformer?",
-        "answer": "No; feed-forward layers, residual paths, normalization, and positional information also matter."
-      }
-    ],
-    "prerequisites": [
-      {
-        "concept": "Neural networks",
-        "title": "But what is a neural network? | Deep learning chapter 1",
-        "publisher": "3Blue1Brown",
-        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
-        "focus": "Review neurons, layers, and network weights."
       }
     ]
   },
@@ -355,6 +362,183 @@
   },
   {
     "day": 7,
+    "title": "LLM Inference & KV Caching",
+    "phase": "Model training, optimization & inference",
+    "minutes": 60,
+    "scope": "Prefill, decoding, KV cache, batching and inference bottlenecks. Calculate cache memory requirements.",
+    "summary": [
+      "Trace prefill, decoding, and reuse of attention keys and values.",
+      "Estimate KV-cache memory and identify serving bottlenecks."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What Is LLM Inference? How AI Models Generate Responses",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=615-yWyS1n0",
+        "focus": "Watch the sections on prefill, decoding, batching, and KV cache."
+      },
+      {
+        "format": "Article",
+        "title": "What Is KV Cache?",
+        "publisher": "NVIDIA",
+        "url": "https://www.nvidia.com/en-us/glossary/kv-cache/",
+        "focus": "Read “How Does KV Cache Work?” and “The Cache Takes up Space”."
+      }
+    ],
+    "intro": [
+      "LLM inference processes a prompt and then generates tokens sequentially.",
+      "Prefill computes representations for the supplied prompt tokens.",
+      "Decoding extends the sequence one new token at a time.",
+      "A KV cache reuses earlier attention keys and values.",
+      "That reuse reduces repeated work while consuming growing memory.",
+      "We learn this to reason about latency, throughput, and batching.",
+      "A small cache calculation connects context length to serving costs."
+    ],
+    "questions": [
+      {
+        "question": "What does the KV cache store?",
+        "answer": "Previously computed keys and values, typically per attention layer."
+      },
+      {
+        "question": "Does caching remove all attention work for new tokens?",
+        "answer": "No; new queries still attend to the stored context."
+      },
+      {
+        "question": "Why distinguish latency from throughput?",
+        "answer": "A serving change can improve total work per second while making individual requests wait longer."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Transformer attention",
+        "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+        "focus": "Watch 0:00–11:08 for the embeddings recap and attention pattern."
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "title": "Model Quantization",
+    "phase": "Model training, optimization & inference",
+    "minutes": 55,
+    "scope": "FP32, FP16, BF16, INT8 and INT4. Quantize a small weight matrix and calculate memory savings.",
+    "summary": [
+      "Trade numerical precision for model memory and speed.",
+      "Quantize small weights and account for storage overhead."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What Is Quantization? How AI Models Get Smaller & Faster",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=mmns33BsBcY",
+        "focus": "Watch the explanation of lower precision and the memory tradeoffs."
+      },
+      {
+        "format": "Article",
+        "title": "FP8 vs FP16 vs BF16: Which Precision, Which GPU",
+        "publisher": "GPUPerHour",
+        "url": "https://gpuperhour.com/blog/fp8-vs-fp16-vs-bf16",
+        "focus": "Read “The formats in plain terms” and “Why BF16 replaced FP16 for training”."
+      }
+    ],
+    "intro": [
+      "Quantization represents model values using fewer numerical bits.",
+      "Formats such as INT8 and INT4 can reduce weight-storage requirements.",
+      "Scales and rounding map continuous values onto a limited set of levels.",
+      "The approximation introduces error and needs supporting computation.",
+      "Memory savings do not automatically translate into equal speedups.",
+      "We learn this to judge precision, quality, and serving trade-offs.",
+      "A small weight matrix makes storage costs and rounding errors tangible."
+    ],
+    "questions": [
+      {
+        "question": "Do FP16 and BF16 have the same numerical range?",
+        "answer": "No; they allocate exponent and precision bits differently."
+      },
+      {
+        "question": "Does INT4 guarantee an eightfold reduction in total GPU memory?",
+        "answer": "No; that ratio concerns raw weights versus FP32, excluding overhead and other tensors."
+      },
+      {
+        "question": "Why can quantization reduce quality?",
+        "answer": "Rounding and limited representable values distort learned computations."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Binary numbers",
+        "title": "50 Seconds on Binary",
+        "publisher": "CS50 (Harvard)",
+        "url": "https://www.youtube.com/watch?v=Kka06ZPJnBA",
+        "focus": "A quick refresher on bits and binary representation."
+      }
+    ]
+  },
+  {
+    "day": 9,
+    "title": "Mixture of Experts (MoE)",
+    "phase": "Model training, optimization & inference",
+    "minutes": 55,
+    "scope": "Expert routing, gating networks and sparse activation. Calculate total versus active parameters.",
+    "summary": [
+      "Understand expert routing and sparse model computation.",
+      "Separate total parameters from the parameters active per token."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What is Mixture of Experts?",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=sYDlVVyJYn4",
+        "focus": "Watch the introduction to mixture-of-experts models."
+      },
+      {
+        "format": "Article",
+        "title": "What is mixture of experts?",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/think/topics/mixture-of-experts",
+        "focus": "Read “How do mixture of experts models work?” and “Routing”."
+      }
+    ],
+    "intro": [
+      "A mixture-of-experts model contains several specialized subnetworks.",
+      "A router selects which experts process each incoming token.",
+      "Sparse activation avoids running every expert for every token.",
+      "This separates total model capacity from active computation.",
+      "Routing balance, communication, and weight storage still matter.",
+      "We learn this to interpret MoE performance and parameter counts.",
+      "A tiny routing example shows why total and active sizes differ."
+    ],
+    "questions": [
+      {
+        "question": "What does a gating network choose?",
+        "answer": "Which experts process a token, often with associated weights."
+      },
+      {
+        "question": "Are total and active parameter counts interchangeable?",
+        "answer": "No; one describes capacity/storage, the other per-token participation."
+      },
+      {
+        "question": "Why is balancing expert load useful?",
+        "answer": "It limits bottlenecks, dropped/rerouted work, and underused experts."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Neural networks",
+        "title": "But what is a neural network? | Deep learning chapter 1",
+        "publisher": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "focus": "Review neurons, layers, and network weights."
+      }
+    ]
+  },
+  {
+    "day": 10,
     "title": "LLM Fine-Tuning & SFT",
     "phase": "Model training, optimization & inference",
     "minutes": 60,
@@ -413,7 +597,7 @@
     ]
   },
   {
-    "day": 8,
+    "day": 11,
     "title": "LoRA, QLoRA & PEFT",
     "phase": "Model training, optimization & inference",
     "minutes": 60,
@@ -479,7 +663,7 @@
     ]
   },
   {
-    "day": 9,
+    "day": 12,
     "title": "RLHF & DPO",
     "phase": "Model training, optimization & inference",
     "minutes": 60,
@@ -545,7 +729,7 @@
     ]
   },
   {
-    "day": 10,
+    "day": 13,
     "title": "GRPO & RLVR",
     "phase": "Model training, optimization & inference",
     "minutes": 60,
@@ -604,7 +788,7 @@
     ]
   },
   {
-    "day": 11,
+    "day": 14,
     "title": "Knowledge Distillation",
     "phase": "Model training, optimization & inference",
     "minutes": 50,
@@ -666,183 +850,6 @@
         "publisher": "3Blue1Brown",
         "url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1342s",
         "focus": "Watch 22:22–26:03: “Softmax with temperature”."
-      }
-    ]
-  },
-  {
-    "day": 12,
-    "title": "Model Quantization",
-    "phase": "Model training, optimization & inference",
-    "minutes": 55,
-    "scope": "FP32, FP16, BF16, INT8 and INT4. Quantize a small weight matrix and calculate memory savings.",
-    "summary": [
-      "Trade numerical precision for model memory and speed.",
-      "Quantize small weights and account for storage overhead."
-    ],
-    "resources": [
-      {
-        "format": "Video",
-        "title": "What Is Quantization? How AI Models Get Smaller & Faster",
-        "publisher": "IBM Technology",
-        "url": "https://www.youtube.com/watch?v=mmns33BsBcY",
-        "focus": "Watch the explanation of lower precision and the memory tradeoffs."
-      },
-      {
-        "format": "Article",
-        "title": "FP8 vs FP16 vs BF16: Which Precision, Which GPU",
-        "publisher": "GPUPerHour",
-        "url": "https://gpuperhour.com/blog/fp8-vs-fp16-vs-bf16",
-        "focus": "Read “The formats in plain terms” and “Why BF16 replaced FP16 for training”."
-      }
-    ],
-    "intro": [
-      "Quantization represents model values using fewer numerical bits.",
-      "Formats such as INT8 and INT4 can reduce weight-storage requirements.",
-      "Scales and rounding map continuous values onto a limited set of levels.",
-      "The approximation introduces error and needs supporting computation.",
-      "Memory savings do not automatically translate into equal speedups.",
-      "We learn this to judge precision, quality, and serving trade-offs.",
-      "A small weight matrix makes storage costs and rounding errors tangible."
-    ],
-    "questions": [
-      {
-        "question": "Do FP16 and BF16 have the same numerical range?",
-        "answer": "No; they allocate exponent and precision bits differently."
-      },
-      {
-        "question": "Does INT4 guarantee an eightfold reduction in total GPU memory?",
-        "answer": "No; that ratio concerns raw weights versus FP32, excluding overhead and other tensors."
-      },
-      {
-        "question": "Why can quantization reduce quality?",
-        "answer": "Rounding and limited representable values distort learned computations."
-      }
-    ],
-    "prerequisites": [
-      {
-        "concept": "Binary numbers",
-        "title": "50 Seconds on Binary",
-        "publisher": "CS50 (Harvard)",
-        "url": "https://www.youtube.com/watch?v=Kka06ZPJnBA",
-        "focus": "A quick refresher on bits and binary representation."
-      }
-    ]
-  },
-  {
-    "day": 13,
-    "title": "Mixture of Experts (MoE)",
-    "phase": "Model training, optimization & inference",
-    "minutes": 55,
-    "scope": "Expert routing, gating networks and sparse activation. Calculate total versus active parameters.",
-    "summary": [
-      "Understand expert routing and sparse model computation.",
-      "Separate total parameters from the parameters active per token."
-    ],
-    "resources": [
-      {
-        "format": "Video",
-        "title": "What is Mixture of Experts?",
-        "publisher": "IBM Technology",
-        "url": "https://www.youtube.com/watch?v=sYDlVVyJYn4",
-        "focus": "Watch the introduction to mixture-of-experts models."
-      },
-      {
-        "format": "Article",
-        "title": "What is mixture of experts?",
-        "publisher": "IBM",
-        "url": "https://www.ibm.com/think/topics/mixture-of-experts",
-        "focus": "Read “How do mixture of experts models work?” and “Routing”."
-      }
-    ],
-    "intro": [
-      "A mixture-of-experts model contains several specialized subnetworks.",
-      "A router selects which experts process each incoming token.",
-      "Sparse activation avoids running every expert for every token.",
-      "This separates total model capacity from active computation.",
-      "Routing balance, communication, and weight storage still matter.",
-      "We learn this to interpret MoE performance and parameter counts.",
-      "A tiny routing example shows why total and active sizes differ."
-    ],
-    "questions": [
-      {
-        "question": "What does a gating network choose?",
-        "answer": "Which experts process a token, often with associated weights."
-      },
-      {
-        "question": "Are total and active parameter counts interchangeable?",
-        "answer": "No; one describes capacity/storage, the other per-token participation."
-      },
-      {
-        "question": "Why is balancing expert load useful?",
-        "answer": "It limits bottlenecks, dropped/rerouted work, and underused experts."
-      }
-    ],
-    "prerequisites": [
-      {
-        "concept": "Neural networks",
-        "title": "But what is a neural network? | Deep learning chapter 1",
-        "publisher": "3Blue1Brown",
-        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
-        "focus": "Review neurons, layers, and network weights."
-      }
-    ]
-  },
-  {
-    "day": 14,
-    "title": "LLM Inference & KV Caching",
-    "phase": "Model training, optimization & inference",
-    "minutes": 60,
-    "scope": "Prefill, decoding, KV cache, batching and inference bottlenecks. Calculate cache memory requirements.",
-    "summary": [
-      "Trace prefill, decoding, and reuse of attention keys and values.",
-      "Estimate KV-cache memory and identify serving bottlenecks."
-    ],
-    "resources": [
-      {
-        "format": "Video",
-        "title": "What Is LLM Inference? How AI Models Generate Responses",
-        "publisher": "IBM Technology",
-        "url": "https://www.youtube.com/watch?v=615-yWyS1n0",
-        "focus": "Watch the sections on prefill, decoding, batching, and KV cache."
-      },
-      {
-        "format": "Article",
-        "title": "What Is KV Cache?",
-        "publisher": "NVIDIA",
-        "url": "https://www.nvidia.com/en-us/glossary/kv-cache/",
-        "focus": "Read “How Does KV Cache Work?” and “The Cache Takes up Space”."
-      }
-    ],
-    "intro": [
-      "LLM inference processes a prompt and then generates tokens sequentially.",
-      "Prefill computes representations for the supplied prompt tokens.",
-      "Decoding extends the sequence one new token at a time.",
-      "A KV cache reuses earlier attention keys and values.",
-      "That reuse reduces repeated work while consuming growing memory.",
-      "We learn this to reason about latency, throughput, and batching.",
-      "A small cache calculation connects context length to serving costs."
-    ],
-    "questions": [
-      {
-        "question": "What does the KV cache store?",
-        "answer": "Previously computed keys and values, typically per attention layer."
-      },
-      {
-        "question": "Does caching remove all attention work for new tokens?",
-        "answer": "No; new queries still attend to the stored context."
-      },
-      {
-        "question": "Why distinguish latency from throughput?",
-        "answer": "A serving change can improve total work per second while making individual requests wait longer."
-      }
-    ],
-    "prerequisites": [
-      {
-        "concept": "Transformer attention",
-        "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
-        "publisher": "3Blue1Brown",
-        "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
-        "focus": "Watch 0:00–11:08 for the embeddings recap and attention pattern."
       }
     ]
   },
@@ -1320,6 +1327,65 @@
   },
   {
     "day": 23,
+    "title": "Context Engineering & Agent Memory",
+    "phase": "Agentic AI & production systems",
+    "minutes": 60,
+    "scope": "Context assembly, compaction, prompt caching, episodic and semantic memory. Design a context management strategy.",
+    "summary": [
+      "Assemble useful context instead of continually extending prompts.",
+      "Distinguish compaction, caching, and durable agent memory."
+    ],
+    "resources": [
+      {
+        "format": "Video",
+        "title": "What Is Context Engineering? Why It Matters for AI Agents",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=Qx0fCqpkBus",
+        "focus": "Watch how context engineering supports AI agents."
+      },
+      {
+        "format": "Article",
+        "title": "Effective context engineering for AI agents",
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "focus": "Read “Context engineering vs. prompt engineering” and “Compaction”."
+      }
+    ],
+    "intro": [
+      "Context engineering selects the information a model sees at each step.",
+      "Instructions, tool definitions, evidence, and history share a limited budget.",
+      "Compaction summarizes earlier material to make room for new context.",
+      "Memory stores useful information outside the current context window.",
+      "Prompt caching reuses matching computation rather than storing memories.",
+      "We learn these distinctions to make longer agent tasks more reliable.",
+      "A small token budget shows what to keep, summarize, or retrieve."
+    ],
+    "questions": [
+      {
+        "question": "Is prompt caching the same as remembering a user fact?",
+        "answer": "No; caching reuses computation for matching prompt prefixes."
+      },
+      {
+        "question": "What can compaction lose?",
+        "answer": "Details, constraints, provenance, or unresolved questions if the summary is poor."
+      },
+      {
+        "question": "Why retrieve memory selectively?",
+        "answer": "Irrelevant or stale records consume budget and can mislead the model."
+      }
+    ],
+    "prerequisites": [
+      {
+        "concept": "Context windows",
+        "title": "What is a Context Window? Unlocking LLM Secrets",
+        "publisher": "IBM Technology",
+        "url": "https://www.youtube.com/watch?v=-QVoIxEpFkM",
+        "focus": "Review the information a model can use in a conversation."
+      }
+    ]
+  },
+  {
+    "day": 24,
     "title": "Harness Engineering",
     "phase": "Agentic AI & production systems",
     "minutes": 55,
@@ -1381,65 +1447,6 @@
         "publisher": "IBM Technology",
         "url": "https://www.youtube.com/watch?v=h8gMhXYAv1k",
         "focus": "Review how language models connect to external tools and data."
-      }
-    ]
-  },
-  {
-    "day": 24,
-    "title": "Context Engineering & Agent Memory",
-    "phase": "Agentic AI & production systems",
-    "minutes": 60,
-    "scope": "Context assembly, compaction, prompt caching, episodic and semantic memory. Design a context management strategy.",
-    "summary": [
-      "Assemble useful context instead of continually extending prompts.",
-      "Distinguish compaction, caching, and durable agent memory."
-    ],
-    "resources": [
-      {
-        "format": "Video",
-        "title": "What Is Context Engineering? Why It Matters for AI Agents",
-        "publisher": "IBM Technology",
-        "url": "https://www.youtube.com/watch?v=Qx0fCqpkBus",
-        "focus": "Watch how context engineering supports AI agents."
-      },
-      {
-        "format": "Article",
-        "title": "Effective context engineering for AI agents",
-        "publisher": "Anthropic",
-        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
-        "focus": "Read “Context engineering vs. prompt engineering” and “Compaction”."
-      }
-    ],
-    "intro": [
-      "Context engineering selects the information a model sees at each step.",
-      "Instructions, tool definitions, evidence, and history share a limited budget.",
-      "Compaction summarizes earlier material to make room for new context.",
-      "Memory stores useful information outside the current context window.",
-      "Prompt caching reuses matching computation rather than storing memories.",
-      "We learn these distinctions to make longer agent tasks more reliable.",
-      "A small token budget shows what to keep, summarize, or retrieve."
-    ],
-    "questions": [
-      {
-        "question": "Is prompt caching the same as remembering a user fact?",
-        "answer": "No; caching reuses computation for matching prompt prefixes."
-      },
-      {
-        "question": "What can compaction lose?",
-        "answer": "Details, constraints, provenance, or unresolved questions if the summary is poor."
-      },
-      {
-        "question": "Why retrieve memory selectively?",
-        "answer": "Irrelevant or stale records consume budget and can mislead the model."
-      }
-    ],
-    "prerequisites": [
-      {
-        "concept": "Context windows",
-        "title": "What is a Context Window? Unlocking LLM Secrets",
-        "publisher": "IBM Technology",
-        "url": "https://www.youtube.com/watch?v=-QVoIxEpFkM",
-        "focus": "Review the information a model can use in a conversation."
       }
     ]
   },

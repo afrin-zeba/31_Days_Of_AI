@@ -33,8 +33,8 @@ export function validateDays(days) {
     if (!pending && (entry.summary.length !== 2 || entry.summary.some(line => typeof line !== 'string' || !line.trim()))) {
       throw new Error('Write two short summary lines for each topic.');
     }
-    if (!pending && (entry.resources.length !== 2 || !['Article', 'Video'].every(format => entry.resources.some(resource => resource?.format === format)))) {
-      throw new Error('Add one video and one article per topic.');
+    if (!pending && (entry.resources.length < 2 || entry.resources.length > 3 || entry.resources.filter(resource => resource?.format === 'Article').length !== 1 || entry.resources.some(resource => !['Article', 'Video'].includes(resource?.format)))) {
+      throw new Error('Add one article and one or two videos per topic.');
     }
     if ((!pending && !Array.isArray(entry.prerequisites)) || (pending && entry.prerequisites !== undefined && (!Array.isArray(entry.prerequisites) || entry.prerequisites.length))) {
       throw new Error('Every topic needs a prerequisites list; pending topics must leave it empty.');

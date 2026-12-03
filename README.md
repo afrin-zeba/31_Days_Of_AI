@@ -17,10 +17,12 @@ Then open [http://localhost:8000](http://localhost:8000) in your browser. Press 
 
 ## Curriculum and content
 
+The current calendar order is in `site/days.json`. The supplied curriculum in `content/` is kept as a reference.
+
 Each published day contains:
 
-- **day**, **title**, **phase**, **minutes**, and **scope** from the curriculum.
+- **day**: the calendar date; **title**, **phase**, **minutes**, and **scope** describe the lesson.
 - **summary**: two short statements displayed on the flipped calendar card.
 - **questions**: the original 3–5 knowledge checks with expandable answers.
 - **intro**: 6–7 short sentences explaining what the topic is and why it matters
-- **resources**: exactly one video and one article, each with an HTTPS link, publisher, and focused reading or viewing guidance. Article guidance names sections on the linked page; video guidance identifies the content or a specific chapter.
+- **resources**: one article and one or two videos, each with an HTTPS link, publisher, and focused reading or viewing guidance. Article guidance names sections on the linked page; video guidance identifies the content or a specific chapter.
